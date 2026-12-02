@@ -3,7 +3,7 @@
 Closeback is een Python-site voor klantberichten, facturen en een ondernemersnetwerk. De pagina's en `server.py` horen bij elkaar. Alleen de HTML-bestanden publiceren is niet genoeg.
 
 De server gebruikt de Python-standaardbibliotheek. Sleutels en wachtwoorden komen uit omgevingsvariabelen of een lokaal `.env`-bestand, niet uit de broncode.
-
+Test
 ## Bestanden
 
 | Pad | Rol |
