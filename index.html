@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Closeback | Persoonlijke klantberichten met AI</title>
+<meta name="description" content="Maak met Closeback persoonlijke AI-berichtconcepten voor klanten. Kies je toon, houd je maandtegoed bij en verstuur zelf.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#0863e9;
+  --blue-dark:#064bc0;
+  --navy:#07183d;
+  --text:#172544;
+  --muted:#66738c;
+  --light:#f3f6ff;
+  --line:#e1e8f4;
+  --white:#fff;
+  --shadow:0 15px 45px rgba(10,45,110,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Manrope,Inter,"Segoe UI",sans-serif;
+  color:var(--text);
+  background:white;
+}
+a{text-decoration:none;color:inherit}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+img{max-width:100%;display:block}
+.container{width:min(1200px,calc(100% - 40px));margin:auto}
+
+/* NAVIGATIE */
+header{
+  height:82px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+header .nav-buttons .secondary{
+  color:#d5deef;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+}
+header .nav-buttons .primary{border-radius:11px}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:-1px;
+  color:var(--navy);
+}
+.logo img{
+  width:42px;
+  height:42px;
+  object-fit:contain;
+}
+nav{display:flex;align-items:center;gap:25px}
+nav a{
+  font-size:14px;
+  font-weight:700;
+  padding:10px 0;
+}
+nav a:hover{color:var(--blue)}
+.nav-buttons{display:flex;gap:10px;align-items:center}
+.btn{
+  border:0;
+  border-radius:999px;
+  padding:14px 22px;
+  font-weight:750;
+  font-size:14px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  transition:.2s;
+}
+.btn:hover{transform:translateY(-2px)}
+.primary{
+  color:white;
+  background:linear-gradient(110deg,var(--blue),#087df2);
+  box-shadow:0 8px 20px #0863e92a;
+}
+.secondary{
+  color:var(--navy);
+  background:white;
+  border:1px solid #b9c6dc;
+}
+.menu{
+  display:none;
+  border:0;
+  border-radius:12px;
+  padding:10px;
+  background:#edf3ff;
+}
+
+/* HERO */
+.hero{
+  background:linear-gradient(110deg,#f3f6ff 0%,#f3f6ff 48%,#e6efff 100%);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:510px;
+  overflow:hidden;
+  border-radius:0 0 30px 30px;
+}
+.hero-text{
+  padding:65px 25px 55px max(25px,calc((100vw - 1200px)/2));
+  align-self:center;
+}
+.tag{
+  display:inline-block;
+  background:#dce9ff;
+  color:#0755c9;
+  padding:9px 15px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:800;
+}
+.hero h1{
+  color:var(--navy);
+  font-size:clamp(42px,5vw,66px);
+  letter-spacing:-2.5px;
+  line-height:1.04;
+  margin:22px 0;
+}
+.hero h1 span{color:var(--blue)}
+.hero p{
+  color:#394966;
+  font-size:18px;
+  line-height:1.65;
+  max-width:560px;
+}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.hero-photo{position:relative;min-height:510px}
+.hero-photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+.photo-card{
+  position:absolute;
+  right:7%;
+  top:25%;
+  background:white;
+  border-radius:18px;
+  padding:17px 20px;
+  box-shadow:var(--shadow);
+  font-size:14px;
+  font-weight:750;
+  line-height:1.5;
+}
+.photo-card span{color:var(--blue);font-size:25px}
+
+/* VOORDELEN */
+.benefits{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin:22px auto 65px;
+}
+.benefit{
+  background:#f0f4ff;
+  border:1px solid #e6edfb;
+  border-radius:17px;
+  padding:20px;
+  display:flex;
+  gap:13px;
+  align-items:center;
+}
+.benefit .icon{font-size:27px;color:var(--blue)}
+.benefit strong{display:block;font-size:13px;margin-bottom:5px}
+.benefit small{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* SECTIES */
+section{scroll-margin-top:25px}
+.section{padding:65px 0}
+.section-title{text-align:center;max-width:720px;margin:0 auto 38px}
+.section-title h2{
+  color:var(--navy);
+  font-size:clamp(32px,4vw,46px);
+  letter-spacing:-1.5px;
+  margin:17px 0;
+}
+.section-title p{color:var(--muted);line-height:1.7}
+.split{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:55px;
+  align-items:center;
+}
+.split h2{
+  color:var(--navy);
+  font-size:clamp(32px,4vw,46px);
+  line-height:1.1;
+  letter-spacing:-1.5px;
+}
+.split p{color:#53617b;line-height:1.8}
+.split-photo{
+  width:100%;
+  height:400px;
+  object-fit:cover;
+  border-radius:25px;
+  box-shadow:var(--shadow);
+}
+.check-list{list-style:none;padding:0}
+.check-list li{
+  margin:14px 0;
+  font-size:14px;
+}
+.check-list li:before{
+  content:"✓";
+  color:var(--blue);
+  font-weight:900;
+  margin-right:10px;
+}
+
+/* REVIEWS */
+.review-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.review{
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:25px;
+  box-shadow:0 8px 25px #0c2c6a08;
+}
+.stars{color:#f4ae12;font-size:21px;letter-spacing:3px}
+.review p{font-size:14px;line-height:1.75;color:#4e5d78}
+.review strong{font-size:14px}
+.review small{display:block;color:var(--muted);margin-top:5px;font-size:12px}
+
+/* PRIJZEN */
+.pricing{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,390px));
+  justify-content:center;
+  gap:24px;
+}
+.price-card{
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:32px;
+  position:relative;
+  box-shadow:var(--shadow);
+}
+.price-card.premium{border:2px solid var(--blue)}
+.popular{
+  position:absolute;
+  right:22px;
+  top:-13px;
+  background:var(--blue);
+  color:white;
+  border-radius:999px;
+  padding:7px 13px;
+  font-size:11px;
+  font-weight:800;
+}
+.price-card h3{color:var(--navy);font-size:22px}
+.price-card p{color:var(--muted);font-size:14px;line-height:1.6}
+.price{
+  font-size:43px;
+  font-weight:900;
+  color:var(--navy);
+  letter-spacing:-1.5px;
+  margin:20px 0;
+}
+.price small{font-size:14px;color:var(--muted);letter-spacing:0}
+.price-card ul{list-style:none;padding:0;margin:25px 0}
+.price-card li{font-size:14px;margin:14px 0}
+.price-card li:before{content:"✓";color:var(--blue);font-weight:900;margin-right:10px}
+.price-card .btn{width:100%}
+.center-note{text-align:center;font-size:12px;color:var(--muted);margin-top:20px}
+
+/* GENERATOR */
+.generator{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+}
+.panel{
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:27px;
+  box-shadow:var(--shadow);
+  background:white;
+}
+.panel h3{margin:0 0 20px;color:var(--navy);font-size:21px}
+.field{display:flex;flex-direction:column;gap:8px;margin-bottom:15px}
+.field label{font-size:13px;font-weight:750}
+.field input,.field textarea,.field select{
+  border:1px solid #dce4f1;
+  border-radius:12px;
+  padding:13px;
+  width:100%;
+  outline:none;
+  background:white;
+}
+.field input:focus,.field textarea:focus,.field select:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px #e6f0ff;
+}
+.field textarea{min-height:130px;resize:vertical}
+.result{
+  background:#f6f8fc;
+  border:1px dashed #cbd6e8;
+  border-radius:15px;
+  padding:20px;
+  min-height:200px;
+  white-space:pre-wrap;
+  line-height:1.7;
+  color:#243553;
+}
+.result.empty{color:#8b97ab}
+.panel-actions{display:flex;gap:10px;margin-top:15px;flex-wrap:wrap}
+.usage,.notice{font-size:12px;color:var(--muted);line-height:1.6;margin-top:13px}
+
+/* FORMULIEREN */
+.form-box{
+  max-width:750px;
+  margin:auto;
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:28px;
+  box-shadow:var(--shadow);
+}
+.form-box .field{margin-bottom:17px}
+
+/* CTA */
+.cta{
+  background:linear-gradient(110deg,#075be8,#087ef1);
+  border-radius:26px;
+  padding:45px;
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+.cta h2{font-size:34px;margin:0 0 10px}
+.cta p{margin:0;color:#e5efff}
+.cta .btn{background:white;color:var(--blue)}
+
+/* FOOTER */
+footer{
+  background:#07183d;
+  color:white;
+  margin-top:70px;
+  padding:45px 0 22px;
+}
+.footer-top{display:flex;justify-content:space-between;gap:30px}
+footer .logo{color:white}
+footer p{color:#b6c4df;max-width:360px;line-height:1.7;font-size:13px}
+.footer-links{display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:#d9e3f7}
+.footer-bottom{
+  border-top:1px solid #ffffff20;
+  margin-top:30px;
+  padding-top:20px;
+  color:#8ea2c8;
+  font-size:12px;
+}
+
+/* LOGIN POPUP */
+.modal-bg{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#06132dcc;
+  z-index:20;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.modal-bg.open{display:flex}
+.modal{
+  background:white;
+  width:min(440px,100%);
+  border-radius:24px;
+  padding:30px;
+  position:relative;
+}
+.modal h2{color:var(--navy);margin:10px 0}
+.modal p{color:var(--muted);font-size:13px;line-height:1.6}
+.close{
+  position:absolute;
+  top:15px;
+  right:15px;
+  border:0;
+  background:#edf2fa;
+  border-radius:50%;
+  width:34px;
+  height:34px;
+  font-size:20px;
+}
+.modal .btn{width:100%}
+.modal-switch{text-align:center;font-size:13px;margin-top:16px;color:var(--muted)}
+.modal-switch button{border:0;background:none;color:var(--blue);font-weight:800}
+.auth-status{margin:12px 0;color:#9b1c1c;font-size:13px}
+.auth-status.success{color:#176b3a}
+.resend-verification{margin-top:10px}
+.toast{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--navy);
+  color:white;
+  padding:14px 20px;
+  border-radius:13px;
+  z-index:30;
+  display:none;
+  font-size:13px;
+}
+.toast.show{display:block}
+
+/* MOBIEL */
+@media(max-width:950px){
+  nav{gap:14px}
+  nav a{font-size:12px}
+  .benefits{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+  header{height:70px}
+  .logo{font-size:21px}
+  .logo img{width:36px;height:36px}
+  nav{
+    display:none;
+    position:absolute;
+    top:65px;
+    left:20px;
+    right:20px;
+    background:white;
+    padding:18px;
+    border:1px solid var(--line);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+    flex-direction:column;
+    align-items:stretch;
+    z-index:10;
+  }
+  nav.open{display:flex}
+  nav a{font-size:14px;padding:10px}
+  .menu{display:block}
+  .nav-buttons .secondary{display:none}
+  .nav-buttons #loginNavButton{display:inline-flex}
+  .nav-buttons .primary{padding:10px 13px;font-size:12px}
+  .hero{grid-template-columns:1fr}
+  .hero-text{padding:42px 22px 28px}
+  .hero h1{font-size:43px;letter-spacing:-1.8px}
+  .hero p{font-size:16px}
+  .hero-photo{min-height:290px}
+  .photo-card{top:12%;right:5%;padding:12px;font-size:12px}
+  .benefits{margin:15px auto 35px;gap:10px}
+  .benefit{padding:13px;gap:8px}
+  .benefit .icon{font-size:21px}
+  .benefit strong{font-size:12px}
+  .benefit small{font-size:11px}
+  .section{padding:45px 0}
+  .split,.generator{grid-template-columns:1fr;gap:28px}
+  .split-photo{height:300px}
+  .review-grid{grid-template-columns:1fr}
+  .pricing{grid-template-columns:1fr}
+  .price-card{padding:27px}
+  .panel,.form-box{padding:20px}
+  .cta{display:block;padding:30px}
+  .cta h2{font-size:28px}
+  .cta .btn{margin-top:20px}
+  .footer-top{display:block}
+  .footer-links{margin-top:25px}
+}
+
+:root{
+  --blue:#3478f6;
+  --blue-dark:#215ed2;
+  --navy:#071225;
+  --light:#f3f6fc;
+}
+body{background:#edf3fc}
+header{
+  width:100%;
+  height:86px;
+  padding:0 max(20px,calc((100vw - 1200px)/2));
+  background:#10233f;
+  color:#fff;
+  position:relative;
+  z-index:11;
+}
+.header-inner{width:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{color:#fff;font-size:23px;letter-spacing:1.2px;white-space:nowrap}
+.logo img{width:48px;height:48px}
+nav a{color:#d5deef}
+.menu{color:#fff;background:#172641}
+.hero{
+  display:block;
+  min-height:0;
+  padding:45px 0 0;
+  overflow:hidden;
+  border-radius:0;
+  background:radial-gradient(ellipse at 82% 20%,#23466f 0,#173657 42%,#10233f 78%);
+}
+.hero-text{
+  width:min(1200px,calc(100% - 40px));
+  margin:auto;
+  padding:14px 0 0;
+}
+.hero .tag{background:#142746;color:#a9c8ff;border:1px solid #27456e}
+.hero h1{
+  max-width:1000px;
+  color:#f7f9ff;
+  font-size:clamp(44px,6.1vw,76px);
+  line-height:1.02;
+}
+.hero h1 span{color:#75aaff}
+.hero p{max-width:700px;color:#b5c3da;font-size:18px;line-height:1.7}
+.hero .secondary{color:#edf3ff;background:#0b1729;border-color:#354660}
+.hero .primary{background:#3478f6}
+.hero .primary:hover{background:#215ed2}
+.hero-note{display:block;color:#9aabc5;font-size:13px;margin-top:24px}
+.dashboard-preview{
+  width:min(1120px,calc(100% - 40px));
+  margin:44px auto -90px;
+  position:relative;
+  padding:10px;
+  border:1px solid #34445d;
+  border-radius:24px 24px 0 0;
+  background:#0b1423;
+  box-shadow:0 35px 100px #0008;
+}
+.dashboard-topbar{
+  height:52px;display:flex;justify-content:space-between;align-items:center;
+  padding:0 16px;color:#c6d1e4;border-bottom:1px solid #263349;
+  font-size:12px;font-weight:700
+}
+.dashboard-brand{display:flex;align-items:center;gap:8px;color:#eff4ff}
+.dashboard-brand img{width:22px;height:22px;object-fit:contain}
+.dashboard-layout{display:grid;grid-template-columns:190px 1fr;min-height:390px}
+.dashboard-sidebar{padding:18px 10px;background:#101c30;color:#9cacbf;font-size:12px}
+.dashboard-sidebar div{padding:11px 12px;border-radius:9px;margin-bottom:5px}
+.dashboard-sidebar .active{background:#3478f6;color:#fff;font-weight:700}
+.dashboard-main{background:#f4f7fc;padding:24px;color:#14213a;border-radius:0 0 14px}
+.dashboard-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}
+.dashboard-heading h3{margin:0 0 5px;font-size:21px;color:#13213a}
+.dashboard-heading p{margin:0;color:#7a879a;font-size:12px}
+.dashboard-date{font-size:11px;color:#637189;background:#fff;border:1px solid #e4e9f1;border-radius:9px;padding:9px 12px}
+.dashboard-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.dashboard-stat,.dashboard-panel{background:#fff;border:1px solid #e4e9f1;border-radius:12px;padding:16px}
+.dashboard-stat small{display:block;color:#77849a;font-size:11px}
+.dashboard-stat strong{display:block;margin:10px 0 4px;font-size:27px;color:#12213b}
+.dashboard-stat span{font-size:10px;color:#16865a}
+.dashboard-panels{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin-top:12px}
+.dashboard-panel h4{margin:0 0 14px;font-size:13px;color:#172541}
+.dashboard-panel p{margin:0 0 12px;color:#52617a;font-size:12px;line-height:1.6}
+.sample-label{display:inline-block;color:#0755c9;background:#edf4ff;padding:6px 9px;border-radius:20px;font-size:10px;font-weight:800}
+.pipeline-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pipeline-step{background:#f3f6fb;padding:12px 8px;border-radius:9px;font-size:10px;color:#52617a;text-align:center}
+.pipeline-step b{display:block;color:#3478f6;font-size:15px;margin-bottom:5px}
+.activity-item{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #edf0f5;font-size:10px;color:#52617a}
+.activity-item:last-child{border:0}
+.activity-item strong{color:#14213a}
+.followup-card{
+  position:absolute;right:-28px;bottom:-28px;width:220px;background:#fff;
+  border:1px solid #e4e9f1;border-radius:16px;padding:16px;
+  box-shadow:0 14px 36px #07122530;color:#14213a
+}
+.followup-card strong{display:block;font-size:12px;margin-bottom:8px}
+.followup-card small{display:block;color:#66738c;font-size:10px;line-height:1.5}
+.followup-card span{display:inline-block;margin-top:10px;color:#14764c;font-size:10px;font-weight:800}
+.benefits{padding-top:115px}
+.benefit{background:#fff}
+.section-title h2,.split h2{color:#0d1b32}
+.section-title .tag{background:#e8f0ff;color:#215ed2;border:0}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pricing{grid-template-columns:repeat(3,minmax(0,390px))}
+.feature-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 8px 28px #152b4c08}
+.feature-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#eaf1ff;color:#2769e6;font-size:20px;margin-bottom:16px}
+.feature-card h3{margin:0 0 8px;color:#14213a;font-size:17px}
+.feature-card p{margin:0;color:#66738c;font-size:13px;line-height:1.7}
+.steps-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.steps-list{display:grid;gap:18px}
+.step-item{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.step-number{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#eaf1ff;color:#2769e6;font-weight:900;font-size:13px}
+.step-item h3{margin:1px 0 5px;font-size:16px;color:#14213a}
+.step-item p{margin:0;color:#66738c;font-size:13px;line-height:1.6}
+.pipeline-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.pipeline-card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.pipeline-card-head h3{margin:0;color:#14213a;font-size:17px}
+.pipeline-card-head span{font-size:11px;color:#66738c;background:#f2f5fa;padding:7px 10px;border-radius:20px}
+.pipeline-example{background:#f7f9fd;border:1px solid #edf0f5;border-radius:13px;padding:18px}
+.pipeline-example strong{display:block;color:#182641;font-size:12px;margin:0 0 7px}
+.pipeline-example p{color:#506078;font-size:13px;line-height:1.7;margin:0 0 17px}
+.pipeline-row{display:grid;grid-template-columns:1.15fr 1fr .8fr;gap:10px;padding:13px 8px;border-bottom:1px solid #edf0f5;font-size:12px;color:#506078}
+.pipeline-row:first-of-type{font-size:10px;font-weight:800;color:#8a96a8}
+.pipeline-row strong{color:#182641}
+.status-pill{justify-self:start;background:#e8f5ee;color:#19734e;padding:5px 8px;border-radius:20px;font-size:10px}
+.faq-list{max-width:820px;margin:auto;display:grid;gap:10px}
+.faq-list details{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px 20px}
+.faq-list summary{cursor:pointer;font-size:14px;font-weight:750;color:#14213a}
+.faq-list details p{color:#66738c;font-size:13px;line-height:1.7;margin-bottom:0}
+footer{background:#10233f}
+footer .logo{color:#fff}
+@media(max-width:950px){
+  .dashboard-layout{grid-template-columns:145px 1fr}
+  .feature-grid{grid-template-columns:repeat(2,1fr)}
+  .pricing{grid-template-columns:repeat(2,minmax(0,390px))}
+}
+@media(max-width:700px){
+  header{height:70px;padding:0 20px}
+  .header-inner{gap:10px}
+  .logo{font-size:18px;gap:7px}
+  .logo img{width:38px;height:38px}
+  .nav-buttons #registerNavButton{display:none}
+  nav{background:#1b3150}
+  nav a{color:#e4ebf7}
+  .hero{padding-top:35px}
+  .hero-text{padding:8px 0 0}
+  .hero h1{font-size:43px;letter-spacing:-1.8px}
+  .hero p{font-size:16px}
+  .dashboard-preview{width:calc(100% - 24px);margin-top:34px;padding:6px;border-radius:17px 17px 0 0}
+  .dashboard-layout{grid-template-columns:1fr;min-height:0}
+  .dashboard-sidebar{display:none}
+  .dashboard-main{padding:13px}
+  .dashboard-heading h3{font-size:16px}
+  .dashboard-date{display:none}
+  .dashboard-stats{gap:6px}
+  .dashboard-stat{padding:9px}
+  .dashboard-stat small{font-size:9px}
+  .dashboard-stat strong{font-size:21px}
+  .dashboard-panels{grid-template-columns:1fr}
+  .dashboard-panels .dashboard-panel:first-child{display:none}
+  .followup-card{right:7px;bottom:-29px;width:170px;padding:12px}
+  .benefits{padding-top:65px}
+  .feature-grid,.steps-layout{grid-template-columns:1fr}
+  .pricing{grid-template-columns:1fr}
+  .pipeline-card{padding:15px}
+  .pipeline-row{font-size:10px;padding:11px 4px}
+}
+#generator{display:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#home" aria-label="Closeback home">
+      <img src="assets/closeback-logo-clear.png" alt="">
+      <span>CLOSEBACK</span>
+    </a>
+
+    <nav id="navigation" aria-label="Hoofdnavigatie">
+      <a href="#functies">Functies</a>
+      <a href="#how">Zo werkt het</a>
+      <a href="/closeback-app">Closeback App</a>
+      <a href="/closeback-connect">Closeback Connect</a>
+      <a href="/admin" id="adminNavLink" style="display:none">Beheer</a>
+      <a href="#prijzen">Prijzen</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="nav-buttons">
+      <button class="btn secondary" id="loginNavButton" onclick="handleAuthButton()">Inloggen</button>
+      <button class="btn primary" id="registerNavButton" type="button" onclick="openRegister()">Maak je account</button>
+      <button class="menu" id="menuButton" aria-label="Menu openen" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <span class="tag">● Slim opvolgen, zonder iets te missen</span>
+    <h1>Van open aanvraag naar tevreden klant. <span>Blijf in beeld.</span></h1>
+    <p>
+      Closeback helpt dienstverleners om professionele klantberichten te schrijven.
+      Beschrijf de situatie, kies de toon en maak een concept dat je zelf controleert en verstuurt.
+    </p>
+    <div class="hero-buttons">
+      <a class="btn primary" href="/closeback-app">Open Closeback App →</a>
+      <a class="btn secondary" href="#how">Zo werkt het</a>
+    </div>
+    <span class="hero-note">Voor dienstverleners · Gratis starten · Geen automatische verzending</span>
+  </div>
+
+  <div class="dashboard-preview" aria-label="Voorbeeldweergave van de Closeback-berichtassistent">
+    <div class="dashboard-topbar">
+      <div class="dashboard-brand"><img src="assets/closeback-logo-clear.png" alt=""> CLOSEBACK</div>
+      <span>Berichtassistent　⌄</span>
+    </div>
+    <div class="dashboard-layout">
+      <aside class="dashboard-sidebar" aria-hidden="true">
+        <div class="active">✦ Berichtassistent</div>
+        <div>✉ Berichttypes</div>
+        <div>◷ Maandtegoed</div>
+        <div>⚙ Account</div>
+      </aside>
+      <div class="dashboard-main">
+        <div class="dashboard-heading">
+          <div><h3>Berichtassistent</h3><p>Van jouw situatie naar een persoonlijk concept</p></div>
+          <span class="dashboard-date">Voorbeeld</span>
+        </div>
+        <div class="dashboard-panels">
+          <div class="dashboard-panel">
+            <h4>Jouw situatie</h4>
+            <p>Ik heb de offerte gisteren verstuurd en hoor graag of er nog vragen zijn.</p>
+            <span class="sample-label">Offerte opvolgen · Vriendelijk</span>
+          </div>
+          <div class="dashboard-panel">
+            <h4>Berichtvoorstel</h4>
+            <p>Hoi Alex, ik wilde even vragen of je al naar de offerte hebt kunnen kijken. Als je nog vragen hebt, denk ik graag met je mee.</p>
+            <span class="sample-label">Controleer en verstuur zelf</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="followup-card">
+      <strong>✉　Persoonlijk concept</strong>
+      <small>Een vriendelijke opvolging van een offerte.</small>
+      <span>Voorbeeldbericht　✓</span>
+    </div>
+  </div>
+</section>
+
+<div class="container benefits">
+  <div class="benefit">
+    <span class="icon">✓</span>
+    <div><strong>Voor vakmensen</strong><small>Gebouwd voor kleine dienstverleners.</small></div>
+  </div>
+  <div class="benefit">
+    <span class="icon">↻</span>
+    <div><strong>Sneller schrijven</strong><small>Maak vlot een bericht dat bij je situatie past.</small></div>
+  </div>
+  <div class="benefit">
+    <span class="icon">✉</span>
+    <div><strong>Persoonlijk contact</strong><small>Maak snel een bericht op maat.</small></div>
+  </div>
+  <div class="benefit">
+    <span class="icon">◎</span>
+    <div><strong>Inzicht in je tegoed</strong><small>Je maandgebruik staat bij je account.</small></div>
+  </div>
+</div>
+
+<!-- FUNCTIES -->
+<section class="section container" id="functies">
+  <div class="section-title">
+    <span class="tag">Persoonlijk schrijven</span>
+    <h2>Elk klantmoment verdient aandacht.</h2>
+    <p>Als het druk is, kan het lastig zijn om de juiste woorden te vinden. Closeback helpt je sneller een passend bericht te schrijven.</p>
+  </div>
+  <div class="feature-grid">
+    <article class="feature-card">
+      <div class="feature-icon">↻</div>
+      <h3>Volg offertes vriendelijk op</h3>
+      <p>Maak een professioneel concept voor een offerte-opvolging of herinnering.</p>
+    </article>
+    <article class="feature-card">
+      <div class="feature-icon">✉</div>
+      <h3>Schrijf betere berichten</h3>
+      <p>Maak in enkele seconden een vriendelijke, professionele conceptreactie.</p>
+    </article>
+    <article class="feature-card">
+      <div class="feature-icon">◎</div>
+      <h3>Kies de juiste toon</h3>
+      <p>Laat je bericht professioneel, vriendelijk, direct of persoonlijk klinken.</p>
+    </article>
+    <article class="feature-card">
+      <div class="feature-icon">◷</div>
+      <h3>Voor veel klantmomenten</h3>
+      <p>Schrijf reacties, afspraakberichten, bedankjes en antwoorden op reviews of klachten.</p>
+    </article>
+    <article class="feature-card">
+      <div class="feature-icon">↗</div>
+      <h3>Jij houdt de regie</h3>
+      <p>Controleer het concept, pas het aan en verstuur het zelf via je eigen kanalen.</p>
+    </article>
+    <article class="feature-card">
+      <div class="feature-icon">▣</div>
+      <h3>Gebruik per account</h3>
+      <p>Je abonnement en maandelijkse berichttegoed zijn gekoppeld aan je account.</p>
+    </article>
+  </div>
+</section>
+
+<!-- GENERATOR -->
+<section class="section" id="generator" style="background:#f6f8ff">
+  <div class="container">
+    <div class="section-title">
+      <span class="tag">AI-berichtassistent</span>
+      <h2>Maak een professioneel opvolgbericht.</h2>
+      <p>Beschrijf de situatie en ontvang een persoonlijk concept. Je controleert en verstuurt het bericht zelf.</p>
+    </div>
+
+    <div class="generator">
+      <div class="panel">
+        <h3>Stel je bericht samen</h3>
+
+        <form id="messageForm">
+          <div class="field">
+            <label for="topic">Wat wil je vertellen?</label>
+            <textarea id="topic" required maxlength="2500" placeholder="Bijvoorbeeld: De offerte is klaar en ik hoor graag of je nog vragen hebt."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="recipient">Naam of aanspreekvorm (optioneel)</label>
+            <input id="recipient" maxlength="120" placeholder="Bijvoorbeeld: Alex">
+          </div>
+
+          <div class="field">
+            <label for="purpose">Type bericht</label>
+            <select id="purpose">
+              <option value="reply">Reactie aan klant</option>
+              <option value="quote_followup">Offerte opvolgen</option>
+              <option value="appointment">Planning of afspraak</option>
+              <option value="thank_you">Bedankbericht</option>
+              <option value="review_reply">Reactie op een review</option>
+              <option value="complaint">Klacht beantwoorden</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="tone">Toon</label>
+            <select id="tone">
+              <option value="professional">Professioneel</option>
+              <option value="friendly">Vriendelijk</option>
+              <option value="direct">Kort en krachtig</option>
+              <option value="personal">Persoonlijk</option>
+            </select>
+          </div>
+
+          <button class="btn primary" type="submit" style="width:100%">
+          Maak conceptbericht ✨
+          </button>
+          <div class="notice">Je tegoed wordt per kalendermaand bijgehouden. Closeback maakt concepten en verstuurt geen berichten voor je.</div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h3>Je concept</h3>
+        <div class="result empty" id="result">Je concept verschijnt hier zodra je het maakt.</div>
+        <div class="panel-actions">
+          <button class="btn primary" id="copyButton" disabled>Kopiëren</button>
+          <button class="btn secondary" id="resetButton" disabled>Nieuw bericht</button>
+        </div>
+        <div class="usage" id="usage">Log in om je gebruik bij te houden.</div>
+        <button class="btn secondary" id="cancelSubscriptionButton" type="button" style="display:none">Abonnement opzeggen</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ZO WERKT HET -->
+<section class="section container" id="how">
+  <div class="section-title">
+    <span class="tag">Een helder proces</span>
+    <h2>Van situatie naar bericht.</h2>
+    <p>Van je eerste idee tot een bericht dat klaar is om zelf te controleren en te versturen.</p>
+  </div>
+  <div class="steps-layout">
+    <div class="steps-list">
+      <article class="step-item">
+        <span class="step-number">01</span>
+        <div><h3>Beschrijf de situatie</h3><p>Vertel kort wat je aan de klant wilt laten weten.</p></div>
+      </article>
+      <article class="step-item">
+        <span class="step-number">02</span>
+        <div><h3>Kies type en toon</h3><p>Selecteer bijvoorbeeld een offerte-opvolging en een vriendelijke toon.</p></div>
+      </article>
+      <article class="step-item">
+        <span class="step-number">03</span>
+        <div><h3>Genereer een concept</h3><p>Closeback schrijft een persoonlijk bericht op basis van jouw invoer.</p></div>
+      </article>
+      <article class="step-item">
+        <span class="step-number">04</span>
+        <div><h3>Controleer en verstuur</h3><p>Pas het bericht naar wens aan en verstuur het zelf via je eigen kanaal.</p></div>
+      </article>
+    </div>
+    <div class="pipeline-card">
+      <div class="pipeline-card-head">
+        <h3>Bericht in het kort</h3>
+        <span>AI-berichtvoorbeeld</span>
+      </div>
+      <div class="pipeline-example">
+        <strong>Situatie</strong>
+        <p>Je wilt een klant vriendelijk vragen of die de offerte heeft bekeken.</p>
+        <strong>Berichtconcept</strong>
+        <p>Hoi Alex, ik wilde even vragen of je al naar de offerte hebt kunnen kijken. Als je nog vragen hebt, denk ik graag met je mee.</p>
+        <span class="usage">Controleer en verstuur het bericht zelf.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIJZEN -->
+<section class="section" id="prijzen" style="background:#f6f8ff">
+  <div class="container">
+    <div class="section-title">
+      <span class="tag">Eenvoudig beginnen</span>
+      <h2>Start gratis. Groei wanneer je er klaar voor bent.</h2>
+      <p>Kies het abonnement dat past bij het aantal berichten dat je per maand maakt.</p>
+    </div>
+
+    <div class="pricing">
+      <article class="price-card">
+        <h3>Gratis</h3>
+        <p>Begin met een vast maandelijks berichttegoed.</p>
+        <div class="price">€0 <small>/ maand</small></div>
+        <ul>
+          <li>5 AI-berichten per maand</li>
+          <li>Persoonlijke berichtconcepten</li>
+          <li>Kopiëren en zelf versturen</li>
+          <li>Geen betaalgegevens nodig</li>
+        </ul>
+        <button class="btn secondary" onclick="openRegister()">Gratis account maken</button>
+      </article>
+
+      <article class="price-card premium">
+        <span class="popular">50 berichten per maand</span>
+        <h3>Pro</h3>
+        <p>Meer ruimte voor dagelijkse klantcommunicatie.</p>
+        <div class="price">€4,99 <small>/ maand excl. btw</small></div>
+        <ul>
+          <li>50 AI-berichten per maand</li>
+          <li>Persoonlijke berichtconcepten</li>
+          <li>Kopiëren en zelf versturen</li>
+          <li>Maandelijks opzegbaar</li>
+        </ul>
+        <p class="usage">€6,04 per maand inclusief 21% btw. Maandelijks automatisch verlengd; opzegbaar.</p>
+        <button class="btn primary" onclick="startCheckout('pro')">Kies Pro →</button>
+      </article>
+      <article class="price-card">
+        <h3>Unlimited</h3>
+        <p>Maak zoveel berichten als je nodig hebt.</p>
+        <div class="price">€12,49 <small>/ maand excl. btw</small></div>
+        <ul>
+          <li>Onbeperkt AI-berichten per maand</li>
+          <li>Persoonlijke berichtconcepten</li>
+          <li>Kopiëren en zelf versturen</li>
+          <li>Maandelijks opzegbaar</li>
+        </ul>
+        <p class="usage">€15,11 per maand inclusief 21% btw. Maandelijks automatisch verlengd; opzegbaar.</p>
+        <button class="btn secondary" onclick="startCheckout('unlimited')">Kies Unlimited →</button>
+      </article>
+    </div>
+    <p class="center-note">Automatische betalingen via Mollie. Een Mollie-account, live API-sleutel en officiële factuurgegevens zijn nodig om afrekenen in te schakelen.</p>
+  </div>
+</section>
+
+<!-- VEELGESTELDE VRAGEN -->
+<section class="section container" id="faq">
+  <div class="section-title">
+    <span class="tag">Goed om te weten</span>
+    <h2>Veelgestelde vragen</h2>
+    <p>Meer informatie over berichten, abonnementen en je account.</p>
+  </div>
+  <div class="faq-list">
+    <details>
+      <summary>Hoe maakt Closeback mijn berichten?</summary>
+      <p>Closeback gebruikt AI om op basis van jouw beschrijving een Nederlandstalig concept te schrijven. Controleer het bericht altijd zelf voordat je het verstuurt.</p>
+    </details>
+    <details>
+      <summary>Verstuurt Closeback automatisch berichten?</summary>
+      <p>Nee. Closeback maakt een concept dat je kunt controleren, aanpassen en kopiëren. Je verstuurt het zelf vanuit je eigen e-mail of berichtendienst.</p>
+    </details>
+    <details>
+      <summary>Hoe maak ik een account aan?</summary>
+      <p>Na registratie kun je direct inloggen met je e-mailadres en wachtwoord. Voor het beheerdersaccount is e-mailbevestiging nodig.</p>
+    </details>
+    <details>
+      <summary>Hoe werken de maandlimieten?</summary>
+      <p>Gratis bevat 5, Pro 50 en Unlimited onbeperkt AI-berichten per kalendermaand. Je gebruik wordt aan je account gekoppeld en de teller start elke maand opnieuw.</p>
+    </details>
+    <details>
+      <summary>Hoe zeg ik een betaald abonnement op?</summary>
+      <p>Log in op je account en kies opzeggen bij je abonnement. Je toegang blijft actief tot het einde van de al betaalde periode.</p>
+    </details>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section container">
+  <div class="cta">
+    <div>
+      <h2>Maak vandaag nog indruk.</h2>
+      <p>Schrijf professionele klantberichten in een paar klikken.</p>
+    </div>
+    <button class="btn" type="button" onclick="openRegister()">Start gratis →</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <a class="logo" href="#home">
+          <img src="assets/closeback-logo-clear.png" alt="">
+          <span>CLOSEBACK</span>
+        </a>
+        <p>Schrijf persoonlijke klantberichten met hulp van Closeback.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#functies">Functies</a>
+        <a href="#prijzen">Abonnementen</a>
+          <a href="#how">Zo werkt het</a>
+          <a href="#faq">Veelgestelde vragen</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+        © 2026 Closeback · Persoonlijke klantberichten
+    </div>
+  </div>
+</footer>
+
+<!-- LOGIN / REGISTREREN -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <button class="close" id="closeModal">×</button>
+    <span class="tag">Welkom bij Closeback</span>
+    <h2 id="modalTitle">Log in op je account</h2>
+    <p id="modalDescription">Log in om je bericht te genereren.</p>
+
+    <form id="authForm">
+      <div class="field" id="nameField" style="display:none">
+        <label for="authName">Naam</label>
+        <input id="authName" autocomplete="name" placeholder="Je naam">
+      </div>
+
+      <div class="field">
+        <label for="authEmail">E-mailadres</label>
+        <input id="authEmail" type="email" required autocomplete="email" placeholder="naam@bedrijf.nl">
+      </div>
+
+      <div class="field" id="verificationCodeField" style="display:none">
+        <label for="verificationCode">Verificatiecode</label>
+        <input id="verificationCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="123456">
+      </div>
+
+      <div class="field" id="passwordField">
+        <label for="authPassword">Wachtwoord</label>
+        <input id="authPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="Minimaal 8 tekens">
+      </div>
+
+      <button class="btn primary" id="authSubmit" type="submit">Inloggen</button>
+    </form>
+
+    <p class="auth-status" id="authStatus" role="status" aria-live="polite" style="display:none"></p>
+    <button class="btn secondary resend-verification" id="resendVerificationButton" type="button" style="display:none">Bevestigingsmail opnieuw versturen</button>
+
+    <div class="modal-switch">
+      <span id="switchText">Nog geen account?</span>
+      <button id="switchAuth">Account aanmaken</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = selector => document.querySelector(selector);
+
+let currentUser = null;
+let authMode = "login";
+let waitingForMessage = false;
+let pendingPlan = null;
+
+function showToast(message){
+  const toast = $("#toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 2800);
+}
+
+function setAuthStatus(message, showResend, success){
+  const status = $("#authStatus");
+  status.textContent = message;
+  status.style.display = message ? "block" : "none";
+  status.classList.toggle("success", Boolean(success));
+  $("#resendVerificationButton").style.display = showResend ? "inline-flex" : "none";
+}
+
+function updateAuthButtons(){
+  const loginButton = $("#loginNavButton");
+  const registerButton = $("#registerNavButton");
+  const adminLink = $("#adminNavLink");
+  loginButton.textContent = currentUser ? "Uitloggen" : "Inloggen";
+  registerButton.style.display = currentUser ? "none" : "";
+  adminLink.style.display = currentUser && currentUser.is_owner ? "" : "none";
+}
+
+function updateUsage(){
+  const cancelButton = $("#cancelSubscriptionButton");
+  if(!currentUser){
+    $("#usage").textContent = "Log in om je gebruik bij te houden.";
+    cancelButton.style.display = "none";
+    return;
+  }
+
+  const used = Number(currentUser.monthly_used || 0);
+  const limit = currentUser.monthly_limit;
+  const plan = currentUser.plan || "Gratis";
+  let text;
+  if(limit === null){
+    text = `${plan} · ${used} berichten gebruikt deze maand · onbeperkt tegoed`;
+  }else{
+    text = `${plan} · ${used} / ${limit} berichten gebruikt deze maand`;
+    text += ` · ${Math.max(0, limit - used)} resterend`;
+  }
+  if(currentUser.subscription_status === "canceled" && currentUser.subscription_period_end){
+    const end = new Date(currentUser.subscription_period_end * 1000);
+    text += ` · actief tot ${end.toLocaleDateString("nl-NL")}`;
+  }
+  $("#usage").textContent = text;
+  cancelButton.style.display =
+    currentUser.plan_id !== "free" &&
+    ["active", "past_due"].includes(currentUser.subscription_status)
+      ? "inline-flex"
+      : "none";
+}
+
+function setCurrentUser(user){
+  currentUser = user || null;
+  updateAuthButtons();
+  updateUsage();
+
+  if(currentUser && waitingForMessage){
+    waitingForMessage = false;
+    closeAuth();
+    generateMessage();
+  }
+  if(currentUser && pendingPlan){
+    const plan = pendingPlan;
+    pendingPlan = null;
+    startCheckout(plan);
+  }
+}
+
+async function apiRequest(path, payload){
+  const options = {
+    method: payload === undefined ? "GET" : "POST",
+    credentials: "same-origin",
+    headers: payload === undefined ? {} : {"Content-Type": "application/json"}
+  };
+  if(payload !== undefined) options.body = JSON.stringify(payload);
+
+  const response = await fetch(path, options);
+  let result;
+  try{
+    result = await response.json();
+  }catch(error){
+    throw new Error("De server gaf een ongeldig antwoord.");
+  }
+  if(!response.ok){
+    const requestError = new Error(result.message || "De aanvraag is mislukt.");
+    requestError.code = result.code;
+    requestError.status = response.status;
+    throw requestError;
+  }
+  return result;
+}
+
+function openLogin(){
+  authMode = "login";
+  waitingForMessage = false;
+  showAuthModal();
+}
+
+function openRegister(){
+  authMode = "register";
+  waitingForMessage = false;
+  showAuthModal();
+}
+
+function showAuthModal(){
+  $("#modalBg").classList.add("open");
+  setAuthStatus("", false);
+  $("#modalTitle").textContent =
+    authMode === "login"
+      ? "Log in op je account"
+      : authMode === "register"
+        ? "Maak je account aan"
+        : "Bevestig je e-mailadres";
+
+  $("#modalDescription").textContent =
+    authMode === "verify"
+      ? "Vul de verificatiecode uit de e-mail in. De code is 24 uur geldig."
+      : waitingForMessage
+      ? "Log in of maak een account aan om je bericht te genereren."
+      : authMode === "login"
+        ? "Log in met je e-mailadres en wachtwoord."
+        : "Maak direct een account aan en begin meteen. Op de live website moet het beheerdersaccount worden geverifieerd.";
+
+  $("#nameField").style.display =
+    authMode === "register" ? "block" : "none";
+  $("#authName").required = authMode === "register";
+  $("#passwordField").style.display =
+    authMode === "verify" ? "none" : "block";
+  $("#authPassword").required = authMode !== "verify";
+  $("#verificationCodeField").style.display =
+    authMode === "verify" ? "block" : "none";
+  $("#verificationCode").required = authMode === "verify";
+  $("#authPassword").autocomplete =
+    authMode === "login" ? "current-password" : "new-password";
+  $("#authPassword").placeholder = "Minimaal 8 tekens";
+
+  $("#authSubmit").textContent =
+    authMode === "login"
+      ? "Inloggen →"
+      : authMode === "register"
+        ? "Account aanmaken →"
+        : "E-mailadres bevestigen →";
+
+  $("#switchText").textContent =
+    authMode === "login" ? "Nog geen account?" : "Heb je al een account?";
+
+  $("#switchAuth").textContent =
+    authMode === "login" ? "Account aanmaken" : "Inloggen";
+  $(".modal-switch").style.display =
+    authMode === "verify" ? "none" : "block";
+}
+
+function closeAuth(){
+  $("#modalBg").classList.remove("open");
+}
+
+$("#closeModal").addEventListener("click", closeAuth);
+
+$("#modalBg").addEventListener("click", event => {
+  if(event.target === $("#modalBg")) closeAuth();
+});
+
+$("#switchAuth").addEventListener("click", () => {
+  authMode = authMode === "login" ? "register" : "login";
+  showAuthModal();
+});
+
+$("#authForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const email = $("#authEmail").value.trim().toLowerCase();
+  const password = $("#authPassword").value;
+  const submitButton = $("#authSubmit");
+  submitButton.disabled = true;
+  setAuthStatus("", false);
+
+  try{
+    if(authMode === "register"){
+      const name = $("#authName").value.trim();
+      const result = await apiRequest("/api/register", {name, email, password});
+      if(result.user){
+        const hasPendingCheckout = Boolean(pendingPlan);
+        setCurrentUser(result.user);
+        closeAuth();
+        if(result.user.is_owner && !hasPendingCheckout){
+          window.location.assign("/admin");
+          return;
+        }
+        showToast("Je account is aangemaakt en je bent ingelogd.");
+        return;
+      }
+      authMode = "verify";
+      showAuthModal();
+      setAuthStatus(result.message, true, true);
+      return;
+    }
+
+    if(authMode === "verify"){
+      const code = $("#verificationCode").value.trim();
+      const result = await apiRequest("/api/verify", {email, code});
+      authMode = "login";
+      $("#verificationCode").value = "";
+      showAuthModal();
+      setAuthStatus(result.message, false, true);
+      return;
+    }
+
+    const result = await apiRequest("/api/login", {email, password});
+    const hasPendingCheckout = Boolean(pendingPlan);
+    setCurrentUser(result.user);
+    closeAuth();
+    if(result.user.is_owner && !hasPendingCheckout){
+      window.location.assign("/admin");
+      return;
+    }
+    showToast("Welkom terug bij Closeback!");
+  }catch(error){
+    if(error.code === "account_exists"){
+      authMode = "login";
+      showAuthModal();
+      setAuthStatus(error.message, false);
+      return;
+    }
+    const needsVerification = error.code === "email_not_verified";
+    const canResend = needsVerification || error.code === "email_delivery_failed";
+    if(canResend){
+      authMode = "verify";
+      showAuthModal();
+    }
+    setAuthStatus(error.message || "Er ging iets mis bij het aanmelden. Probeer het opnieuw.", canResend);
+  }finally{
+    submitButton.disabled = false;
+  }
+});
+
+$("#resendVerificationButton").addEventListener("click", async () => {
+  const email = $("#authEmail").value.trim().toLowerCase();
+  if(!email){
+    setAuthStatus("Vul eerst je e-mailadres in.", false);
+    return;
+  }
+
+  const button = $("#resendVerificationButton");
+  button.disabled = true;
+  try{
+    const result = await apiRequest("/api/resend-verification", {email});
+    authMode = "verify";
+    showAuthModal();
+    setAuthStatus(result.message, false, true);
+  }catch(error){
+    setAuthStatus(error && error.message ? error.message : "De bevestigingsmail kon niet worden verstuurd.", false);
+  }finally{
+    button.disabled = false;
+  }
+});
+
+async function handleAuthButton(){
+  if(!currentUser){
+    openLogin();
+    return;
+  }
+
+  try{
+    await apiRequest("/api/logout");
+    setCurrentUser(null);
+    showToast("Je bent uitgelogd.");
+  }catch(error){
+    showToast(error && error.message ? error.message : "Uitloggen is niet gelukt.");
+  }
+}
+
+async function restoreSession(){
+  try{
+    const result = await apiRequest("/api/me");
+    setCurrentUser(result.user);
+    const billingReturn = new URLSearchParams(window.location.search).get("billing") === "return";
+    if(billingReturn){
+      window.history.replaceState({}, "", window.location.pathname + window.location.hash);
+      showToast("Bedankt. We controleren de betaling en werken je abonnement bij.");
+      window.setTimeout(checkBillingStatus, 1500);
+    }
+  }catch(error){
+    setCurrentUser(null);
+    if(error.status !== 401){
+      showToast(error.message || "Je sessie kon niet worden geladen.");
+    }
+  }
+}
+
+async function checkBillingStatus(attempt = 0){
+  try{
+    const result = await apiRequest("/api/me");
+    setCurrentUser(result.user);
+    if(result.user.plan_id !== "free"){
+      showToast("Je abonnement is actief.");
+    }else if(attempt < 4){
+      window.setTimeout(() => checkBillingStatus(attempt + 1), 2000);
+    }else{
+      showToast("De betaling is nog niet bevestigd. Controleer je account later opnieuw.");
+    }
+  }catch(error){
+    showToast(error.message || "De abonnementsstatus kon niet worden gecontroleerd.");
+  }
+}
+
+updateAuthButtons();
+const accountIntent = new URLSearchParams(window.location.search).get("account");
+if(accountIntent === "register") openRegister();
+if(accountIntent === "login") openLogin();
+restoreSession();
+
+async function startCheckout(plan){
+  if(!currentUser){
+    pendingPlan = plan;
+    authMode = "login";
+    showAuthModal();
+    setAuthStatus("Log in of maak een account aan om dit abonnement te kiezen.", false);
+    return;
+  }
+
+  if(currentUser.plan_id !== "free"){
+    showToast("Je hebt al een betaald abonnement. Zeg dit eerst op om te wijzigen.");
+    return;
+  }
+
+  try{
+    const result = await apiRequest("/api/checkout", {plan});
+    if(!result.checkout_url){
+      throw new Error("De betaalpagina kon niet worden geopend.");
+    }
+    window.location.assign(result.checkout_url);
+  }catch(error){
+    showToast(error.message || "Afrekenen is nu niet beschikbaar.");
+  }
+}
+
+$("#cancelSubscriptionButton").addEventListener("click", async () => {
+  const confirmed = window.confirm(
+    "Weet je zeker dat je je abonnement wilt opzeggen? Je toegang blijft actief tot het einde van de betaalde periode."
+  );
+  if(!confirmed) return;
+
+  const button = $("#cancelSubscriptionButton");
+  button.disabled = true;
+  try{
+    const result = await apiRequest("/api/cancel-subscription", {});
+    setCurrentUser(result.user);
+    showToast(result.message || "Je abonnement is opgezegd.");
+  }catch(error){
+    showToast(error.message || "Opzeggen is niet gelukt.");
+  }finally{
+    button.disabled = false;
+  }
+});
+
+/* BERICHT GENEREREN */
+$("#messageForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  if(!currentUser){
+    waitingForMessage = true;
+    authMode = "login";
+    showAuthModal();
+    return;
+  }
+
+  generateMessage();
+});
+
+async function generateMessage(){
+  const topic = $("#topic").value.trim();
+
+  if(!topic){
+    showToast("Vul eerst je bericht in.");
+    return;
+  }
+  const submitButton = $("#messageForm button[type='submit']");
+  submitButton.disabled = true;
+  submitButton.textContent = "Bericht wordt gemaakt…";
+  try{
+    const result = await apiRequest("/api/generate", {
+      topic,
+      recipient: $("#recipient").value.trim(),
+      purpose: $("#purpose").value,
+      tone: $("#tone").value
+    });
+    $("#result").textContent = result.message;
+    $("#result").classList.remove("empty");
+    $("#copyButton").disabled = false;
+    $("#resetButton").disabled = false;
+    if(result.user) setCurrentUser(result.user);
+    showToast("Je bericht is klaar!");
+  }catch(error){
+    if(error.code === "monthly_limit_reached"){
+      showToast(error.message);
+      location.hash = "prijzen";
+    }else{
+      showToast(error.message || "Het bericht kon niet worden gemaakt.");
+    }
+  }finally{
+    submitButton.disabled = false;
+    submitButton.textContent = "Maak conceptbericht ✨";
+  }
+}
+
+/* KOPIËREN */
+$("#copyButton").addEventListener("click", async () => {
+  const text = $("#result").textContent;
+
+  try{
+    await navigator.clipboard.writeText(text);
+    showToast("Bericht gekopieerd!");
+  }catch(error){
+    showToast("Selecteer de tekst en kopieer deze.");
+  }
+});
+
+/* NIEUW BERICHT */
+$("#resetButton").addEventListener("click", () => {
+  $("#topic").value = "";
+  $("#result").textContent = "Je concept verschijnt hier zodra je het maakt.";
+  $("#result").classList.add("empty");
+  $("#copyButton").disabled = true;
+  $("#resetButton").disabled = true;
+});
+
+/* MOBIEL MENU */
+$("#menuButton").addEventListener("click", () => {
+  const isOpen = $("#navigation").classList.toggle("open");
+  $("#menuButton").setAttribute("aria-expanded", String(isOpen));
+});
+
+$("#navigation").querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    $("#navigation").classList.remove("open");
+    $("#menuButton").setAttribute("aria-expanded", "false");
+  });
+});
+</script>
+
+</body>
+</html>

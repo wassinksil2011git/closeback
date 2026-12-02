@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berichten | Closeback App</title>
+<meta name="description" content="Maak een persoonlijk klantbericht met Closeback.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#3478f6;--navy:#071225;--text:#172544;--muted:#66738c;--line:#e1e8f4;--shadow:0 15px 45px rgba(10,45,110,.1)}
+*{box-sizing:border-box}
+body{margin:0;background:#edf3fc;color:var(--text);font-family:Manrope,Inter,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.container{width:min(1100px,calc(100% - 36px));margin:auto}
+header{background:#10233f;color:#fff}
+.header-inner{min-height:76px;width:min(1200px,calc(100% - 36px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:1px}
+.logo img{width:39px;height:39px;object-fit:contain}
+nav,.nav-actions{display:flex;align-items:center;gap:18px}
+nav a{font-size:13px;color:#d5deef}
+.button{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:12px 18px;font-size:13px;font-weight:800}
+.primary{background:var(--blue);color:#fff}
+.secondary{background:#fff;color:var(--navy);border:1px solid #d5deef}
+.intro{padding:48px 0 24px}
+.eyebrow{display:inline-block;padding:7px 12px;border-radius:99px;background:#e8f0ff;color:#215ed2;font-size:12px;font-weight:800}
+h1{margin:16px 0 10px;color:var(--navy);font-size:clamp(34px,5vw,48px);letter-spacing:-1.6px}
+.intro p{max-width:680px;color:var(--muted);line-height:1.7}
+.auth-panel,.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:var(--shadow)}
+.auth-panel{max-width:540px;margin:10px auto 42px}
+.auth-panel h2,.panel h2{margin:0 0 15px;color:var(--navy);font-size:21px}
+.field{display:grid;gap:7px;margin:14px 0}
+.field label{font-size:13px;font-weight:750}
+.field input,.field textarea,.field select{width:100%;border:1px solid #dce4f1;border-radius:11px;padding:12px;background:#fff}
+.field textarea{min-height:170px;resize:vertical;line-height:1.6}
+.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid #cfe0ff;border-color:var(--blue)}
+.auth-status,.notice{font-size:13px;line-height:1.6;color:var(--muted)}
+.auth-status.error{color:#a12727}
+.workspace{display:none;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:50px}
+.workspace.open{display:grid}
+.panel h2{margin-bottom:20px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.actions button:disabled{opacity:.5;cursor:not-allowed}
+.result{min-height:235px;white-space:pre-wrap;line-height:1.75;color:#263957;background:#f7f9fd;border:1px dashed #cbd6e8;border-radius:13px;padding:18px}
+.result.empty{color:#8491a6}
+.usage{margin:14px 0 0;color:var(--muted);font-size:12px;line-height:1.6}
+.share-options{margin-top:20px;padding:18px;border:1px solid var(--line);border-radius:15px;background:#f7f9fd}
+.share-options[hidden]{display:none}
+.share-options h3{margin:0 0 6px;color:var(--navy);font-size:17px}
+.share-options>p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.share-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.share-status{min-height:18px;margin:12px 0 0;color:var(--muted);font-size:12px}
+.choice-chips,.quick-prompts{display:flex;flex-wrap:wrap;gap:8px}
+.choice-chips{margin-top:5px}
+.choice-chip,.quick-prompt{border:1px solid #dce4f1;border-radius:999px;background:#fff;color:#42536d;padding:8px 12px;font-size:11px;font-weight:750}
+.choice-chip:hover,.quick-prompt:hover{border-color:#9bbcff;background:#f3f7ff;color:#215ed2}
+.quick-prompts{margin:8px 0 12px}
+.quick-prompt{background:#f5f8ff}
+.quick-prompt:focus-visible,.choice-chip:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.cancel{margin-top:12px}
+.footer-note{text-align:center;color:var(--muted);font-size:12px;padding:0 0 35px}
+#adminLink[hidden],#registerLink[hidden]{display:none}
+@media(max-width:760px){.header-inner{flex-wrap:wrap;padding:12px 0}.header-inner nav{order:3;width:100%;justify-content:space-between;gap:8px}.nav-actions{gap:7px}.nav-actions .button{padding:10px 12px;font-size:12px}.workspace.open{grid-template-columns:1fr}.share-fields{grid-template-columns:1fr}.intro{padding-top:32px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a class="logo" href="/closeback-app" aria-label="Closeback App startpagina"><img src="/assets/closeback-logo-clear.png" alt=""><span>CLOSEBACK APP</span></a>
+    <nav aria-label="Hoofdnavigatie">
+      <a href="/closeback-app">App-overzicht</a>
+      <a href="/profiel">Profiel</a>
+      <a href="/facturen">Facturen</a>
+      <a href="/closeback-connect">Closeback Connect</a>
+      <a id="adminLink" href="/admin" hidden>Beheer</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="button secondary" id="authButton" type="button">Inloggen</button>
+      <a class="button primary" id="registerLink" href="/?account=register">Account maken</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="intro">
+    <span class="eyebrow">Closeback berichtassistent</span>
+    <h1>Maak een bericht dat bij je klant past.</h1>
+    <p>Beschrijf wat je wilt overbrengen en Closeback maakt een compleet bericht dat je direct kunt kopiëren en versturen. Je accountnaam wordt automatisch als afzender toegevoegd.</p>
+  </section>
+
+  <section class="auth-panel" id="authPanel" aria-labelledby="loginHeading">
+    <h2 id="loginHeading">Log in om berichten te maken</h2>
+    <form id="loginForm">
+      <div class="field">
+        <label for="loginEmail">E-mailadres</label>
+        <input id="loginEmail" type="email" required autocomplete="email" placeholder="naam@bedrijf.nl">
+      </div>
+      <div class="field">
+        <label for="loginPassword">Wachtwoord</label>
+        <input id="loginPassword" type="password" required autocomplete="current-password">
+      </div>
+      <button class="button primary" id="loginSubmit" type="submit">Inloggen</button>
+    </form>
+    <p class="auth-status" id="loginStatus" role="status" aria-live="polite"></p>
+    <a id="verifyLink" href="/?account=login" hidden>E-mail niet bevestigd? Ga naar verificatie</a>
+    <p class="notice">Nog geen account? <a href="/?account=register"><strong>Maak er een aan</strong></a> en je kunt direct inloggen.</p>
+  </section>
+
+  <section class="workspace" id="workspace">
+    <section class="panel">
+      <h2>Stel je bericht samen</h2>
+      <form id="messageForm">
+        <div class="field">
+          <label for="industry">Wat voor bedrijf of beroep heb je? (optioneel)</label>
+          <input id="industry" maxlength="100" placeholder="Bijvoorbeeld: fietsenmaker, autobedrijf of makelaar">
+          <div class="choice-chips" aria-label="Kies een veelvoorkomende branche">
+            <button class="choice-chip" type="button" data-industry="Fietsenmaker">Fietsenmaker</button>
+            <button class="choice-chip" type="button" data-industry="Autobedrijf / garage">Autobedrijf / garage</button>
+            <button class="choice-chip" type="button" data-industry="Makelaardij">Makelaardij</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="topic">Wat wil je dat de klant weet?</label>
+          <div class="quick-prompts" id="quickPrompts" aria-label="Snelle berichtkeuzes"></div>
+          <textarea id="topic" required maxlength="2500" placeholder="Bijvoorbeeld: De offerte is klaar en ik hoor graag of je nog vragen hebt."></textarea>
+          <p class="notice">Met OpenAI ingeschakeld worden je beschrijving, branche, ontvanger en accountnaam verwerkt om een bericht te maken. Zonder OpenAI gebruikt Closeback een complete vaste template. Controleer het bericht voordat je het zelf verstuurt.</p>
+        </div>
+        <div class="field">
+          <label for="recipient">Naam of aanspreekvorm (optioneel)</label>
+          <input id="recipient" maxlength="120" placeholder="Bijvoorbeeld: Alex">
+        </div>
+        <div class="field">
+          <label for="purpose">Type bericht</label>
+          <select id="purpose">
+            <option value="reply">Reactie aan klant</option>
+            <option value="quote_followup">Offerte opvolgen</option>
+            <option value="appointment">Planning of afspraak</option>
+            <option value="thank_you">Bedankbericht</option>
+            <option value="review_reply">Reactie op een review</option>
+            <option value="complaint">Klacht beantwoorden</option>
+            <optgroup label="Makelaardij en vastgoed">
+              <option value="viewing_confirmation">Bezichtiging bevestigen</option>
+              <option value="viewing_followup">Opvolgen na bezichtiging</option>
+              <option value="property_offer">Bod ontvangen</option>
+              <option value="valuation">Waardebepaling plannen</option>
+              <option value="rental_application">Huurwoningaanvraag</option>
+              <option value="listing_announcement">Woning aanbieden</option>
+              <option value="seller_update">Verkoopupdate aan verkoper</option>
+              <option value="maintenance_update">Onderhoudsupdate</option>
+              <option value="key_handover">Sleuteloverdracht bevestigen</option>
+            </optgroup>
+            <optgroup label="Werkplaats en onderhoud">
+              <option value="service_update">Reparatie-update</option>
+              <option value="service_complete">Reparatie klaar / ophalen</option>
+              <option value="maintenance_reminder">Onderhoudsbeurt plannen</option>
+              <option value="inspection_reminder">APK / veiligheidscontrole herinnering</option>
+              <option value="part_order_update">Update over besteld onderdeel</option>
+              <option value="warranty_response">Garantie of uitgevoerd werk bespreken</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tone">Toon</label>
+          <select id="tone">
+            <option value="professional">Professioneel</option>
+            <option value="friendly">Vriendelijk</option>
+            <option value="direct">Kort en krachtig</option>
+            <option value="personal">Persoonlijk</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="length">Lengte van het bericht</label>
+          <select id="length">
+            <option value="short">Kort</option>
+            <option value="normal" selected>Normaal</option>
+            <option value="detailed">Uitgebreid</option>
+          </select>
+        </div>
+        <button class="button primary" id="generateButton" type="submit">Maak bericht</button>
+      </form>
+      <p class="usage">Je tegoed wordt per kalendermaand bijgehouden. Closeback verstuurt geen berichten voor je.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Bericht om te versturen</h2>
+      <div class="result empty" id="result">Je complete bericht verschijnt hier zodra je het maakt.</div>
+      <p class="usage" id="generationNotice" role="status" hidden></p>
+      <div class="actions">
+        <button class="button primary" id="copyButton" type="button" disabled>Kopieer tekst</button>
+        <button class="button secondary" id="resetButton" type="button" disabled>Nieuw bericht</button>
+      </div>
+      <section class="share-options" id="shareOptions" hidden aria-labelledby="shareHeading">
+        <h3 id="shareHeading">Bericht delen</h3>
+        <p>Vul eventueel ontvanger en onderwerp in. Controleer alles voordat je het zelf verstuurt.</p>
+        <div class="share-fields">
+          <div class="field">
+            <label for="shareSubject">E-mailonderwerp</label>
+            <input id="shareSubject" maxlength="160" value="Bericht van Closeback">
+          </div>
+          <div class="field">
+            <label for="shareEmail">E-mailadres ontvanger (optioneel)</label>
+            <input id="shareEmail" type="email" autocomplete="email" placeholder="klant@bedrijf.nl">
+          </div>
+          <div class="field">
+            <label for="sharePhone">WhatsApp-nummer (optioneel, incl. landcode)</label>
+            <input id="sharePhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+31 6 12345678">
+          </div>
+        </div>
+        <div class="actions">
+          <a class="button primary" id="gmailShare" target="_blank" rel="noopener noreferrer">Open Gmail</a>
+          <a class="button secondary" id="mailShare">Open e-mailprogramma</a>
+          <a class="button secondary" id="whatsappShare" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
+          <button class="button secondary" id="copyShareButton" type="button">Kopieer onderwerp + tekst</button>
+        </div>
+        <p class="share-status" id="shareStatus" role="status" aria-live="polite"></p>
+      </section>
+      <p class="usage" id="usage"></p>
+      <button class="button secondary cancel" id="cancelButton" type="button" hidden>Abonnement opzeggen</button>
+      <a class="usage" href="/#prijzen">Bekijk abonnementen en berichtlimieten</a>
+    </section>
+  </section>
+  <p class="footer-note">Controleer de inhoud en de ontvanger voordat je het bericht verstuurt.</p>
+</main>
+
+<script>
+const $ = selector => document.querySelector(selector);
+let currentUser = null;
+let currentMessage = "";
+const starterTemplates = {
+  quote_followup: {
+    topic: "Ik heb de offerte verstuurd en hoor graag of je nog vragen hebt.",
+    tone: "friendly"
+  },
+  appointment: {
+    topic: "Ik wil graag een afspraak met je plannen en hoor welk moment je goed uitkomt.",
+    tone: "professional"
+  },
+  thank_you: {
+    topic: "Bedankt voor je vertrouwen en de opdracht.",
+    tone: "personal"
+  },
+  review_reply: {
+    topic: "Bedankt voor je review over onze service.",
+    tone: "friendly"
+  },
+  complaint: {
+    topic: "Vervelend dat je ervaring niet aan je verwachtingen voldoet. Ik zoek graag samen naar een oplossing.",
+    tone: "professional"
+  },
+  viewing_confirmation: {
+    topic: "Ik bevestig graag de afspraak voor de bezichtiging. Laat me weten als het moment niet uitkomt.",
+    tone: "professional"
+  },
+  viewing_followup: {
+    topic: "Bedankt voor je bezoek aan de woning. Ik hoor graag wat je ervan vond.",
+    tone: "friendly"
+  },
+  property_offer: {
+    topic: "Ik bevestig de ontvangst van je bod en bespreek dit met de verkoper. Dit is nog geen acceptatie.",
+    tone: "professional"
+  },
+  valuation: {
+    topic: "Ik plan graag een afspraak om je woning te bekijken en de waardebepaling te bespreken.",
+    tone: "friendly"
+  },
+  rental_application: {
+    topic: "Bedankt voor je interesse in de woning. Ik informeer je over de vervolgstappen en eventuele documenten via een beveiligd kanaal.",
+    tone: "professional"
+  },
+  listing_announcement: {
+    topic: "De woning is beschikbaar en ik vertel je graag meer over de kenmerken of plan een bezichtiging.",
+    tone: "friendly"
+  },
+  seller_update: {
+    topic: "Ik houd je op de hoogte van bezichtigingen, reacties en de volgende stappen in de verkoop van je woning.",
+    tone: "professional"
+  },
+  maintenance_update: {
+    topic: "Ik houd je op de hoogte van de onderhoudswerkzaamheden en de planning.",
+    tone: "professional"
+  },
+  key_handover: {
+    topic: "Ik neem contact met je op om het moment van de sleuteloverdracht af te stemmen.",
+    tone: "friendly"
+  },
+  service_update: {
+    topic: "Ik geef je een update over de reparatie zodra ik meer weet over de bevindingen en planning.",
+    tone: "professional"
+  },
+  service_complete: {
+    topic: "De afgesproken werkzaamheden aan je voertuig zijn afgerond. We stemmen graag een ophaalmoment af.",
+    tone: "friendly"
+  },
+  maintenance_reminder: {
+    topic: "We kunnen een onderhoudsbeurt voor je voertuig plannen. Laat weten welk moment je uitkomt.",
+    tone: "friendly"
+  },
+  inspection_reminder: {
+    topic: "We bespreken graag een geschikt moment voor de APK-keuring of veiligheidscontrole van je voertuig.",
+    tone: "professional"
+  },
+  part_order_update: {
+    topic: "Ik houd je op de hoogte van de levering van het onderdeel en de vervolgstappen.",
+    tone: "professional"
+  },
+  warranty_response: {
+    topic: "Bedankt dat je contact met me opneemt over de uitgevoerde werkzaamheden. Ik kijk graag met je mee en hoor graag wat er aan de hand is.",
+    tone: "professional"
+  }
+};
+const quickTemplateGroups = {
+  general: [
+    ["Offerte opvolgen", "quote_followup"],
+    ["Afspraak plannen", "appointment"],
+    ["Klant bedanken", "thank_you"],
+    ["Klacht beantwoorden", "complaint"]
+  ],
+  bicycle: [
+    ["Reparatie-update", "service_update"],
+    ["Fiets is klaar", "service_complete"],
+    ["Onderhoud plannen", "maintenance_reminder"],
+    ["Veiligheidscontrole", "inspection_reminder"],
+    ["Onderdeel-update", "part_order_update"],
+    ["Garantie bespreken", "warranty_response"]
+  ],
+  auto: [
+    ["Reparatie-update", "service_update"],
+    ["Auto is klaar", "service_complete"],
+    ["Onderhoud plannen", "maintenance_reminder"],
+    ["APK-afspraak plannen", "inspection_reminder"],
+    ["Onderdeel-update", "part_order_update"],
+    ["Garantie bespreken", "warranty_response"]
+  ],
+  realEstate: [
+    ["Bezichtiging bevestigen", "viewing_confirmation"],
+    ["Na bezichtiging opvolgen", "viewing_followup"],
+    ["Bod ontvangen", "property_offer"],
+    ["Waardebepaling plannen", "valuation"],
+    ["Huurwoningaanvraag", "rental_application"],
+    ["Verkoopupdate", "seller_update"]
+  ]
+};
+
+function industryGroup(){
+  const industry = $("#industry").value.toLowerCase();
+  if(/fiets|tweewiel/.test(industry)) return "bicycle";
+  if(/auto|garage|apk|voertuig/.test(industry)) return "auto";
+  if(/makelaar|vastgoed|woning/.test(industry)) return "realEstate";
+  return "general";
+}
+
+function updateQuickPrompts(){
+  const group = quickTemplateGroups[industryGroup()];
+  const prompts = group === quickTemplateGroups.general
+    ? group
+    : [...group, ...quickTemplateGroups.general.slice(0, 2)];
+  const container = $("#quickPrompts");
+  container.replaceChildren();
+  for(const [label, templateId] of prompts){
+    const button = document.createElement("button");
+    button.className = "quick-prompt";
+    button.type = "button";
+    button.dataset.template = templateId;
+    button.textContent = label;
+    container.appendChild(button);
+  }
+}
+
+async function apiRequest(path, payload){
+  const options = {
+    method: payload === undefined ? "GET" : "POST",
+    credentials: "same-origin",
+    headers: payload === undefined ? {} : {"Content-Type": "application/json"}
+  };
+  if(payload !== undefined) options.body = JSON.stringify(payload);
+  const response = await fetch(path, options);
+  let result;
+  try{
+    result = await response.json();
+  }catch(error){
+    throw new Error("De server gaf een ongeldig antwoord.");
+  }
+  if(!response.ok){
+    const requestError = new Error(result.message || "De aanvraag is mislukt.");
+    requestError.code = result.code;
+    requestError.status = response.status;
+    throw requestError;
+  }
+  return result;
+}
+
+function setUser(user){
+  currentUser = user || null;
+  const signedIn = Boolean(currentUser);
+  $("#authPanel").style.display = signedIn ? "none" : "block";
+  $("#workspace").classList.toggle("open", signedIn);
+  $("#authButton").textContent = signedIn ? "Uitloggen" : "Inloggen";
+  $("#registerLink").hidden = signedIn;
+  $("#adminLink").hidden = !signedIn || !currentUser.is_owner;
+  if(!signedIn){
+    $("#usage").textContent = "";
+    $("#cancelButton").hidden = true;
+    return;
+  }
+  const used = Number(currentUser.monthly_used || 0);
+  const limit = currentUser.monthly_limit;
+  $("#usage").textContent = limit === null
+    ? `${currentUser.plan} · ${used} berichten gebruikt deze maand · onbeperkt tegoed`
+    : `${currentUser.plan} · ${used} / ${limit} gebruikt deze maand · ${Math.max(0, limit - used)} resterend`;
+  if(currentUser.subscription_status === "canceled" && currentUser.subscription_period_end){
+    $("#usage").textContent += ` · actief tot ${new Date(currentUser.subscription_period_end * 1000).toLocaleDateString("nl-NL")}`;
+  }
+  $("#cancelButton").hidden =
+    currentUser.plan_id === "free" ||
+    !["active", "past_due"].includes(currentUser.subscription_status);
+}
+
+function setLoginMessage(message, isError){
+  const status = $("#loginStatus");
+  status.textContent = message;
+  status.classList.toggle("error", Boolean(isError));
+  $("#verifyLink").hidden =
+    isError !== true || !message.toLowerCase().includes("bevestig");
+}
+
+function configureShareLinks(message){
+  currentMessage = message.trim();
+  const panel = $("#shareOptions");
+  if(!currentMessage){
+    panel.hidden = true;
+    $("#gmailShare").removeAttribute("href");
+    $("#mailShare").removeAttribute("href");
+    $("#whatsappShare").removeAttribute("href");
+    $("#shareStatus").textContent = "";
+    return;
+  }
+  const email = $("#shareEmail").value.trim();
+  const subject = $("#shareSubject").value.trim() || "Bericht van Closeback";
+  const gmail = new URLSearchParams({
+    view: "cm",
+    fs: "1",
+    to: email,
+    su: subject,
+    body: currentMessage
+  });
+  $("#gmailShare").href = `https://mail.google.com/mail/?${gmail.toString()}`;
+  const emailQuery = new URLSearchParams({
+    subject,
+    body: currentMessage
+  });
+  $("#mailShare").href =
+    `mailto:${encodeURIComponent(email)}?${emailQuery.toString()}`;
+  const phone = $("#sharePhone").value.replace(/\D/g, "");
+  const phoneIsValid = phone.length >= 7 && phone.length <= 15;
+  const whatsappPath = phoneIsValid ? `https://wa.me/${phone}` : "https://wa.me/";
+  $("#whatsappShare").href =
+    `${whatsappPath}?text=${encodeURIComponent(currentMessage)}`;
+  $("#shareStatus").textContent =
+    phone && !phoneIsValid
+      ? "Vul een WhatsApp-nummer met landcode in, of laat het veld leeg om zelf een contact te kiezen."
+      : "";
+  panel.hidden = false;
+}
+
+$("#industry").addEventListener("input", updateQuickPrompts);
+for(const button of document.querySelectorAll("[data-industry]")){
+  button.addEventListener("click", () => {
+    $("#industry").value = button.dataset.industry;
+    updateQuickPrompts();
+  });
+}
+$("#quickPrompts").addEventListener("click", event => {
+  const button = event.target.closest("[data-template]");
+  if(!button) return;
+  const templateId = button.dataset.template;
+  const template = starterTemplates[templateId];
+  if(!template) return;
+  const group = industryGroup();
+  const vehicle = group === "bicycle"
+    ? "fiets"
+    : group === "auto"
+      ? "auto"
+      : "voertuig";
+  $("#topic").value = template.topic.replace(/\bvoertuig\b/g, vehicle);
+  $("#purpose").value = templateId;
+  $("#tone").value = template.tone;
+  $("#topic").focus();
+});
+updateQuickPrompts();
+
+for(const selector of ["#shareSubject", "#shareEmail", "#sharePhone"]){
+  $(selector).addEventListener("input", () => {
+    configureShareLinks(currentMessage);
+  });
+}
+
+async function restoreSession(){
+  try{
+    const result = await apiRequest("/api/me");
+    setUser(result.user);
+  }catch(error){
+    setUser(null);
+    if(error.status !== 401) setLoginMessage(error.message, true);
+  }
+}
+
+$("#loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const button = $("#loginSubmit");
+  button.disabled = true;
+  setLoginMessage("", false);
+  try{
+    const result = await apiRequest("/api/login", {
+      email: $("#loginEmail").value.trim().toLowerCase(),
+      password: $("#loginPassword").value
+    });
+    setUser(result.user);
+  }catch(error){
+    setLoginMessage(error.message || "Inloggen is niet gelukt.", true);
+  }finally{
+    button.disabled = false;
+  }
+});
+
+$("#authButton").addEventListener("click", async () => {
+  if(!currentUser){
+    $("#loginEmail").focus();
+    $("#authPanel").scrollIntoView({behavior: "smooth", block: "center"});
+    return;
+  }
+  try{
+    await apiRequest("/api/logout", {});
+    setUser(null);
+  }catch(error){
+    setLoginMessage(error.message || "Uitloggen is niet gelukt.", true);
+  }
+});
+
+$("#messageForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if(!currentUser){
+    $("#loginEmail").focus();
+    return;
+  }
+  const button = $("#generateButton");
+  $("#generationNotice").hidden = true;
+  $("#generationNotice").textContent = "";
+  button.disabled = true;
+  button.textContent = "Bericht wordt gemaakt…";
+  try{
+    const result = await apiRequest("/api/generate", {
+      topic: $("#topic").value.trim(),
+      recipient: $("#recipient").value.trim(),
+      industry: $("#industry").value.trim(),
+      purpose: $("#purpose").value,
+      tone: $("#tone").value,
+      length: $("#length").value
+    });
+    $("#result").textContent = result.message;
+    $("#result").classList.remove("empty");
+    if(result.generation_mode === "template"){
+      $("#generationNotice").textContent =
+        "Dit complete bericht is gemaakt met een vaste template op basis van je keuze en beschrijving.";
+      $("#generationNotice").hidden = false;
+    }
+    configureShareLinks(result.message);
+    $("#copyButton").disabled = false;
+    $("#resetButton").disabled = false;
+    setUser(result.user);
+  }catch(error){
+    if(error.code === "monthly_limit_reached"){
+      $("#usage").textContent = error.message;
+      $("#usage").scrollIntoView({behavior: "smooth", block: "center"});
+    }else{
+      $("#usage").textContent = error.message || "Het bericht kon niet worden gemaakt.";
+    }
+  }finally{
+    button.disabled = false;
+    button.textContent = "Maak bericht";
+  }
+});
+
+$("#copyButton").addEventListener("click", async () => {
+  try{
+    await navigator.clipboard.writeText($("#result").textContent);
+    $("#usage").textContent = "Bericht gekopieerd.";
+  }catch(error){
+    $("#usage").textContent = "Selecteer de tekst en kopieer deze.";
+  }
+});
+
+$("#copyShareButton").addEventListener("click", async () => {
+  const subject = $("#shareSubject").value.trim();
+  const text = subject ? `${subject}\n\n${currentMessage}` : currentMessage;
+  try{
+    await navigator.clipboard.writeText(text);
+    $("#shareStatus").textContent = "Onderwerp en bericht gekopieerd.";
+  }catch(error){
+    $("#shareStatus").textContent = "Kopiëren is niet gelukt. Selecteer de tekst en kopieer deze.";
+  }
+});
+
+$("#resetButton").addEventListener("click", () => {
+  $("#topic").value = "";
+  $("#result").textContent = "Je bericht verschijnt hier zodra je het maakt.";
+  $("#result").classList.add("empty");
+  $("#generationNotice").textContent = "";
+  $("#generationNotice").hidden = true;
+  configureShareLinks("");
+  $("#copyButton").disabled = true;
+  $("#resetButton").disabled = true;
+});
+
+$("#cancelButton").addEventListener("click", async () => {
+  if(!window.confirm("Weet je zeker dat je je abonnement wilt opzeggen? Je toegang blijft actief tot het einde van de betaalde periode.")) return;
+  const button = $("#cancelButton");
+  button.disabled = true;
+  try{
+    const result = await apiRequest("/api/cancel-subscription", {});
+    setUser(result.user);
+    $("#usage").textContent = result.message;
+  }catch(error){
+    $("#usage").textContent = error.message || "Opzeggen is niet gelukt.";
+  }finally{
+    button.disabled = false;
+  }
+});
+
+$("#adminLink").hidden = true;
+restoreSession();
+</script>
+</body>
+</html>

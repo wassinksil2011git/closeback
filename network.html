@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Closeback Connect | Ondernemersnetwerk</title>
+<meta name="description" content="Ontmoet ondernemers en vastgoedprofessionals op Closeback Connect.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#3478f6;--navy:#071225;--text:#172544;--muted:#66738c;--line:#e1e8f4;--shadow:0 12px 35px rgba(10,45,110,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:#edf3fc;color:var(--text);font-family:Manrope,Inter,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.container{width:min(1120px,calc(100% - 28px));margin:auto}
+header{background:#10233f;color:#fff}
+.header-inner{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.connect-header{background:linear-gradient(110deg,#08172c,#133256);border-bottom:1px solid rgba(255,255,255,.1);color:#fff}
+.connect-brand{display:flex;align-items:center;gap:11px;min-width:max-content}
+.connect-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#4c8cff,#28c7b7);color:#fff;font-size:15px;font-weight:900;letter-spacing:-.7px;box-shadow:0 6px 18px rgba(34,139,220,.25)}
+.connect-brand-copy{display:grid;gap:2px}
+.connect-brand-copy strong{font-size:15px;letter-spacing:1.5px}
+.connect-brand-copy small{color:#aebdd2;font-size:10px}
+.app-switcher,.nav-actions{display:flex;align-items:center;gap:8px}
+.app-link{display:grid;gap:2px;padding:9px 12px;border:1px solid transparent;border-radius:12px;color:#d5deef}
+.app-link span{font-size:12px;font-weight:800}
+.app-link small{font-size:10px;color:#aebdd2}
+.app-link:hover,.app-link.active{border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.1);color:#fff}
+.app-link.active small{color:#d5deef}
+.nav-actions{flex:0 0 auto}
+.button{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:11px 17px;font-size:13px;font-weight:800}
+.primary{background:var(--blue);color:#fff}
+.secondary{background:#fff;color:var(--navy);border:1px solid var(--line)}
+main{padding:42px 0 60px}
+.intro{margin-bottom:22px}
+.eyebrow{display:inline-block;border-radius:99px;background:#e8f0ff;color:#215ed2;padding:7px 12px;font-size:12px;font-weight:800}
+h1{margin:13px 0 8px;color:var(--navy);font-size:clamp(30px,4vw,42px);letter-spacing:-1.3px}
+.intro p,.muted{color:var(--muted);font-size:14px;line-height:1.6}
+.layout{display:grid;grid-template-columns:minmax(260px,.75fr) minmax(0,1.5fr);gap:18px;align-items:start}
+.column{display:grid;gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 8px;color:var(--navy);font-size:19px}
+.card>p{margin:0 0 16px}
+.field{display:grid;gap:7px;margin:12px 0}
+.field label,.field-title{font-size:13px;font-weight:750}
+.field input,.field textarea{width:100%;border:1px solid #dce4f1;border-radius:10px;padding:10px;background:#fff}
+.field textarea{min-height:95px;resize:vertical;line-height:1.6}
+.field input:focus,.field textarea:focus{outline:2px solid #cfe0ff;border-color:var(--blue)}
+.status{min-height:20px;margin:12px 0 0;color:var(--muted);font-size:13px;line-height:1.55}
+.status.error{color:#a12727}
+.notice{padding:12px 14px;border-radius:12px;background:#f4f7fc;color:#52617a;font-size:12px;line-height:1.6}
+.hidden{display:none!important}
+.feed{display:grid;gap:14px}
+.post{border:1px solid var(--line);border-radius:15px;padding:18px;background:#fff}
+.post-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.post-author{font-size:14px;font-weight:800;color:var(--navy)}
+.post-meta,.post-time{font-size:11px;color:var(--muted);line-height:1.5}
+.post-body{white-space:pre-wrap;line-height:1.7;margin:15px 0}
+.post-image{display:block;width:100%;max-height:440px;object-fit:contain;border-radius:12px;background:#f4f7fc;margin:12px 0}
+.post-actions{display:flex;gap:10px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.post-actions button,.comment-delete{border:0;background:transparent;color:#52617a;font-size:12px;font-weight:750;padding:6px}
+.post-actions button.liked{color:#215ed2}
+.comment-list{display:grid;gap:8px;margin-top:12px}
+.comment{background:#f6f8fc;border-radius:10px;padding:10px 12px;font-size:12px}
+.comment strong{color:var(--navy)}
+.comment p{margin:5px 0 0;white-space:pre-wrap;line-height:1.5}
+.comment-form{display:flex;gap:8px;margin-top:12px}
+.comment-form input{flex:1;min-width:0;border:1px solid #dce4f1;border-radius:10px;padding:10px}
+.comment-form button{border:0;border-radius:10px;padding:9px 13px;background:#e8f0ff;color:#215ed2;font-weight:800}
+.delete-button{color:#a12727!important}
+.empty{color:var(--muted);font-size:13px;padding:18px 0}
+.profile-name{font-size:17px;font-weight:800;color:var(--navy)}
+.file-note{font-size:11px;color:var(--muted);line-height:1.5}
+.profile-identity{display:flex;align-items:center;gap:13px;margin:12px 0 18px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#f8faff}
+.profile-avatar,.member-avatar{position:relative;display:grid;place-items:center;flex:0 0 auto;overflow:hidden;border-radius:50%;background:linear-gradient(145deg,#e3edff,#d6f5f0);color:#2757a4;font-weight:900}
+.profile-avatar{width:72px;height:72px;font-size:22px}
+.profile-avatar img,.member-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.profile-avatar img.hidden,.member-avatar img.hidden{display:none}
+.avatar-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.avatar-controls .button{padding:9px 13px;font-size:11px}
+.avatar-input{position:absolute;width:1px;height:1px;padding:0;border:0;clip:rect(0,0,0,0);white-space:nowrap;overflow:hidden}
+.avatar-input:focus-visible+.button{outline:2px solid #3478f6;outline-offset:3px}
+.upload-control{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid #dce4f1;border-radius:12px;background:#fff}
+.upload-control .button{padding:9px 13px;font-size:11px}
+.upload-control span{overflow:hidden;color:var(--muted);font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+.post-author-row{display:flex;align-items:center;gap:11px;min-width:0}
+.member-avatar{width:42px;height:42px;font-size:14px}
+.post-author-details{min-width:0}
+.post{box-shadow:0 8px 26px rgba(10,45,110,.045)}
+.connect-hero{position:relative;overflow:hidden;margin-bottom:24px;padding:30px;border:1px solid #dce7f7;border-radius:22px;background:linear-gradient(115deg,#fff 15%,#f2f7ff 72%,#e7f8f6);box-shadow:var(--shadow)}
+.connect-hero:after{position:absolute;right:-60px;top:-100px;width:280px;height:280px;border:1px solid rgba(52,120,246,.1);border-radius:50%;box-shadow:0 0 0 36px rgba(52,120,246,.035),0 0 0 72px rgba(52,120,246,.025);content:""}
+.connect-hero>*{position:relative;z-index:1}
+.connect-hero h1{max-width:740px}
+.member-note{display:flex;align-items:center;gap:8px;margin-top:16px;color:#49627f;font-size:12px;font-weight:700}
+.member-note span{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#e5f6ef;color:#18714d}
+.connect-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}
+.connect-tools .button{padding:9px 14px}
+.story-strip,.member-results,.notification-list{display:grid;gap:10px}
+.story-strip{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.story-tile,.member-result,.notification-item{padding:13px;border:1px solid var(--line);border-radius:13px;background:#f8faff}
+.story-tile strong,.member-result strong{display:block;color:var(--navy);font-size:12px}
+.story-tile small,.member-result small,.notification-item small{display:block;margin-top:5px;color:var(--muted);font-size:11px;line-height:1.5}
+.member-result,.notification-item{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.member-result .button{padding:8px 12px;font-size:11px}
+.search-form{display:flex;gap:8px}
+.search-form input{flex:1;min-width:0;border:1px solid #dce4f1;border-radius:10px;padding:10px}
+.post-video{display:block;width:100%;max-height:520px;border-radius:12px;background:#08172c;margin:12px 0}
+.story-image{width:100%;height:100px;object-fit:cover;border-radius:9px;margin-bottom:8px}
+.report-button{margin-left:auto!important;color:#8a4c25!important}
+.tools-panel{display:grid;gap:12px}
+body{transition:background-color .2s ease,color .2s ease}
+button,.button,.card,.post{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+button:hover:not(:disabled),.button:hover{transform:translateY(-1px)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+@media(max-width:940px){.header-inner{flex-wrap:wrap;padding:12px 0}.app-switcher{order:3;width:100%;overflow-x:auto}.app-link{min-width:max-content}.nav-actions{margin-left:auto}}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.container{width:min(100% - 28px,1120px)}.connect-hero{padding:23px}}
+@media(max-width:520px){.header-inner{gap:10px}.app-switcher{gap:5px}.app-link{padding:8px 10px}.app-link small{font-size:9px}.nav-actions .button{padding:9px 12px;font-size:11px}.connect-hero{padding:20px}.profile-identity{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header class="connect-header">
+  <div class="container header-inner">
+    <a class="connect-brand" href="/closeback-connect" aria-label="Closeback Connect startpagina">
+      <span class="connect-mark" aria-hidden="true">CC</span>
+      <span class="connect-brand-copy"><strong>CLOSEBACK CONNECT</strong><small>Zelfstandige netwerkapp</small></span>
+    </a>
+    <nav class="app-switcher" aria-label="App-navigatie">
+      <a class="app-link" href="/closeback-app"><span>Closeback App</span><small>Berichten & facturen</small></a>
+      <a class="app-link active" href="/closeback-connect/feed" aria-current="page"><span>Connect-feed</span><small>Ondernemersnetwerk</small></a>
+      <a class="app-link" href="/profiel"><span>Mijn account</span><small>Profiel & abonnement</small></a>
+      <a id="adminLink" href="/admin" hidden>Beheer</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="button secondary" id="logoutButton" type="button">Uitloggen</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="connect-hero">
+    <span class="eyebrow">Closeback Connect · voor ondernemers</span>
+    <h1>Zakelijk verbinden en kennis delen.</h1>
+    <p>Deel updates, foto's en inzichten met ondernemers en vastgoedprofessionals. Beheer je netwerkprofiel los van je berichten en facturen.</p>
+    <div class="member-note"><span aria-hidden="true">✓</span> Besloten community voor ingelogde leden</div>
+  </section>
+
+  <section class="card hidden" id="signedOut">
+    <h2>Log in voor Closeback Connect</h2>
+    <p class="muted">Ondernemersprofielen, berichten en foto's zijn alleen zichtbaar voor leden.</p>
+    <a class="button primary" href="/?account=login">Inloggen</a>
+  </section>
+
+  <section class="card hidden" id="subscriptionGate">
+    <h2>Closeback Connect hoort bij Pro en Unlimited</h2>
+    <p class="muted">Met een actief Pro- of Unlimited-abonnement krijg je toegang tot profielen, feed, stories en het ondernemersnetwerk.</p>
+    <a class="button primary" href="/#prijzen">Bekijk abonnementen</a>
+  </section>
+
+  <section class="layout hidden" id="workspace">
+    <section class="card tools-panel" style="grid-column:1/-1">
+      <div class="connect-tools" aria-label="Connect navigatie">
+        <a class="button primary" href="#feedCard">Feed</a>
+        <button class="button secondary" id="discoverButton" type="button">Ontdekken</button>
+        <button class="button secondary" id="notificationsButton" type="button">Meldingen <span id="notificationCount"></span></button>
+      </div>
+      <section id="discoverPanel" class="hidden">
+        <h2>Ontdek ondernemers</h2>
+        <form class="search-form" id="discoverForm">
+          <input id="discoverQuery" maxlength="100" placeholder="Zoek op naam, bedrijf, branche of regio" aria-label="Zoeken in Closeback Connect">
+          <button class="button primary" type="submit">Zoeken</button>
+        </form>
+        <p class="status" id="discoverStatus" role="status" aria-live="polite"></p>
+        <div class="member-results" id="memberResults"></div>
+      </section>
+      <section id="notificationsPanel" class="hidden">
+        <h2>Meldingen</h2>
+        <div class="notification-list" id="notificationList"></div>
+      </section>
+    </section>
+    <div class="column">
+      <section class="card">
+        <h2>Stories · 24 uur zichtbaar</h2>
+        <form id="storyForm">
+          <div class="field"><label for="storyBody">Korte update (optioneel)</label><input id="storyBody" maxlength="280" placeholder="Wat speelt er vandaag?"></div>
+          <div class="field">
+            <div class="upload-control">
+              <input class="avatar-input" id="storyMedia" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm">
+              <label class="button secondary" for="storyMedia">Foto/video kiezen</label>
+              <span id="storyMediaName">Nog geen bestand gekozen</span>
+            </div>
+            <span class="file-note">Foto max. 5 MB · video MP4/WebM max. 25 MB</span>
+          </div>
+          <button class="button primary" id="storyButton" type="submit">Story plaatsen</button>
+        </form>
+        <p class="status" id="storyStatus" role="status" aria-live="polite"></p>
+        <div class="story-strip" id="storyStrip"></div>
+      </section>
+      <section class="card">
+        <h2>Jouw Closeback Connect-profiel</h2>
+        <p class="muted">Laat andere leden zien wie je bent, wat je functie is en waar je werkt.</p>
+        <p class="profile-name" id="accountName"></p>
+        <form id="profileForm">
+          <div class="profile-identity">
+            <div class="profile-avatar" id="profileAvatar">
+              <span id="avatarInitials" aria-hidden="true">C</span>
+              <img id="avatarPreview" class="hidden" alt="Je profielfoto">
+            </div>
+            <div>
+              <strong>Profielfoto</strong>
+              <div class="avatar-controls">
+                <input class="avatar-input" id="avatarInput" type="file" accept="image/jpeg,image/png,image/webp">
+                <label class="button secondary" for="avatarInput">Foto kiezen</label>
+                <button class="button secondary" id="removeAvatarButton" type="button">Verwijderen</button>
+              </div>
+              <span class="file-note">JPG, PNG of WebP · maximaal 5 MB</span>
+            </div>
+          </div>
+          <div class="field"><label for="businessName">Bedrijfsnaam</label><input id="businessName" maxlength="160"></div>
+          <div class="field"><label for="roleTitle">Functie</label><input id="roleTitle" maxlength="120" placeholder="Bijvoorbeeld eigenaar, monteur of makelaar"></div>
+          <div class="field"><label for="employer">Werkt bij</label><input id="employer" maxlength="160" placeholder="Bedrijfsnaam of organisatie"></div>
+          <div class="field"><label for="industry">Branche</label><input id="industry" maxlength="80" placeholder="Bijvoorbeeld makelaardij"></div>
+          <div class="field"><label for="location">Regio</label><input id="location" maxlength="120" placeholder="Bijvoorbeeld Utrecht"></div>
+          <div class="field"><label for="website">Website</label><input id="website" type="url" maxlength="300" placeholder="https://"></div>
+          <div class="field"><label for="bio">Korte introductie</label><textarea id="bio" maxlength="500"></textarea></div>
+          <button class="button primary" id="profileSaveButton" type="submit">Profiel opslaan</button>
+        </form>
+        <p class="status" id="profileStatus" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <div class="column">
+      <section class="card" id="postCard">
+        <h2>Plaats een bericht</h2>
+        <p class="muted">Deel een update, vraag, tip of nieuwe woning met het netwerk.</p>
+        <form id="postForm">
+          <div class="field">
+            <label for="postBody">Waar wil je over delen?</label>
+            <textarea id="postBody" maxlength="2500" placeholder="Schrijf een update voor ondernemers en vastgoedprofessionals..."></textarea>
+          </div>
+          <div class="field">
+            <span class="field-title">Foto toevoegen (optioneel)</span>
+            <div class="upload-control">
+              <input class="avatar-input" id="postImage" type="file" accept="image/jpeg,image/png,image/webp">
+              <label class="button secondary" for="postImage">Foto kiezen</label>
+              <span id="postImageName">Nog geen afbeelding gekozen</span>
+            </div>
+            <span class="file-note">JPG, PNG of WebP, maximaal 5 MB. Deel geen vertrouwelijke klant- of woninggegevens.</span>
+          </div>
+          <div class="field">
+            <span class="field-title">Of video toevoegen (optioneel)</span>
+            <div class="upload-control">
+              <input class="avatar-input" id="postVideo" type="file" accept="video/mp4,video/webm">
+              <label class="button secondary" for="postVideo">Video kiezen</label>
+              <span id="postVideoName">Nog geen video gekozen</span>
+            </div>
+            <span class="file-note">MP4 of WebM · maximaal 25 MB</span>
+          </div>
+          <button class="button primary" id="postButton" type="submit">Bericht plaatsen</button>
+        </form>
+        <p class="status" id="postStatus" role="status" aria-live="polite"></p>
+      </section>
+      <section class="card hidden" id="upgradeCard">
+        <h2>Posten met Pro of Unlimited</h2>
+        <p class="muted">Je kunt de ledenfeed bekijken en reageren. Upgrade naar Pro of Unlimited om zelf updates en foto's te plaatsen.</p>
+        <a class="button primary" href="/#prijzen">Bekijk abonnementen</a>
+      </section>
+
+      <section class="card" id="feedCard">
+        <h2>Ondernemersfeed</h2>
+        <p class="muted">De nieuwste berichten van leden. Houd reacties professioneel en deel alleen informatie die je openbaar met leden wilt delen.</p>
+        <p class="status" id="feedStatus" role="status" aria-live="polite"></p>
+        <div class="feed" id="feed"></div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = selector => document.querySelector(selector);
+let currentUser = null;
+let imageData = "";
+let videoData = "";
+let storyMediaData = "";
+let avatarData = "";
+let avatarChanged = false;
+
+async function apiRequest(path, payload, method){
+  const options = {
+    method: method || (payload === undefined ? "GET" : "POST"),
+    credentials: "same-origin",
+    headers: payload === undefined ? {} : {"Content-Type": "application/json"}
+  };
+  if(payload !== undefined) options.body = JSON.stringify(payload);
+  const response = await fetch(path, options);
+  let result;
+  try{
+    const contentType = response.headers.get("content-type") || "";
+    result = contentType.includes("application/json")
+      ? await response.json()
+      : {};
+  }catch(error){
+    throw new Error("De server gaf een ongeldig antwoord.");
+  }
+  if(!response.ok){
+    const requestError = new Error(result.message || "De aanvraag is mislukt.");
+    requestError.code = result.code;
+    requestError.status = response.status;
+    throw requestError;
+  }
+  return result;
+}
+
+function setStatus(element, message, isError){
+  element.textContent = message || "";
+  element.classList.toggle("error", Boolean(isError));
+}
+
+function formatTime(timestamp){
+  return new Date(timestamp * 1000).toLocaleString("nl-NL", {
+    dateStyle: "medium",
+    timeStyle: "short"
+  });
+}
+
+function nameInitials(name){
+  return String(name || "Closeback Connect")
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map(part => part.charAt(0))
+    .join("")
+    .toUpperCase();
+}
+
+function showProfileAvatar(source, name){
+  const image = $("#avatarPreview");
+  const initials = $("#avatarInitials");
+  initials.textContent = nameInitials(name);
+  if(source){
+    image.src = source;
+    image.classList.remove("hidden");
+    initials.classList.add("hidden");
+  }else{
+    image.removeAttribute("src");
+    image.classList.add("hidden");
+    initials.classList.remove("hidden");
+  }
+}
+
+function memberAvatar(name, source){
+  const avatar = document.createElement("div");
+  avatar.className = "member-avatar";
+  avatar.setAttribute("aria-label", `Profielfoto van ${name}`);
+  const initials = document.createElement("span");
+  initials.textContent = nameInitials(name);
+  if(source){
+    const image = document.createElement("img");
+    image.src = source;
+    image.alt = "";
+    image.loading = "lazy";
+    image.addEventListener("error", () => image.remove());
+    avatar.append(initials, image);
+  }else{
+    avatar.appendChild(initials);
+  }
+  return avatar;
+}
+
+function renderComment(post, comment){
+  const item = document.createElement("div");
+  item.className = "comment";
+  const header = document.createElement("div");
+  const author = document.createElement("strong");
+  author.textContent = comment.author_name;
+  const time = document.createElement("span");
+  time.className = "post-time";
+  time.textContent = ` · ${formatTime(comment.created_at)}`;
+  header.append(author, time);
+  const body = document.createElement("p");
+  body.textContent = comment.body;
+  item.append(header, body);
+  const report = document.createElement("button");
+  report.type = "button";
+  report.className = "comment-delete report-button";
+  report.textContent = "Melden";
+  report.addEventListener("click", () => reportContent("comment", comment.id));
+  item.appendChild(report);
+  if(comment.can_delete){
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "comment-delete delete-button";
+    remove.textContent = "Verwijder reactie";
+    remove.addEventListener("click", async () => {
+      try{
+        await apiRequest(`/api/community/comments/${comment.id}`, undefined, "DELETE");
+        await loadFeed();
+      }catch(error){
+        setStatus($("#feedStatus"), error.message, true);
+      }
+    });
+    item.appendChild(remove);
+  }
+  return item;
+}
+
+function renderPost(post){
+  const card = document.createElement("article");
+  card.className = "post";
+  const header = document.createElement("div");
+  header.className = "post-head";
+  const authorRow = document.createElement("div");
+  authorRow.className = "post-author-row";
+  authorRow.appendChild(memberAvatar(post.author.name, post.author.avatar_url));
+  const authorBox = document.createElement("div");
+  authorBox.className = "post-author-details";
+  const authorName = document.createElement("div");
+  authorName.className = "post-author";
+  authorName.textContent = post.author.business_name
+    ? `${post.author.business_name} · ${post.author.name}`
+    : post.author.name;
+  authorBox.appendChild(authorName);
+  const roleText = [post.author.role_title, post.author.employer].filter(Boolean).join(" bij ");
+  if(roleText){
+    const role = document.createElement("div");
+    role.className = "post-meta";
+    role.textContent = roleText;
+    authorBox.appendChild(role);
+  }
+  const metaText = [post.author.industry, post.author.location].filter(Boolean).join(" · ");
+  if(metaText){
+    const meta = document.createElement("div");
+    meta.className = "post-meta";
+    meta.textContent = metaText;
+    authorBox.appendChild(meta);
+  }
+  if(post.author.bio){
+    const bio = document.createElement("div");
+    bio.className = "post-meta";
+    bio.textContent = post.author.bio;
+    authorBox.appendChild(bio);
+  }
+  if(post.author.website){
+    const website = document.createElement("a");
+    website.className = "post-meta";
+    website.href = post.author.website;
+    website.target = "_blank";
+    website.rel = "noopener noreferrer";
+    website.textContent = "Website";
+    authorBox.appendChild(website);
+  }
+  const time = document.createElement("span");
+  time.className = "post-time";
+  time.textContent = formatTime(post.created_at);
+  authorRow.appendChild(authorBox);
+  header.append(authorRow, time);
+  card.appendChild(header);
+  if(post.body){
+    const body = document.createElement("p");
+    body.className = "post-body";
+    body.textContent = post.body;
+    card.appendChild(body);
+  }
+  if(post.image_url){
+    const image = document.createElement("img");
+    image.className = "post-image";
+    image.src = post.image_url;
+    image.alt = "Afbeelding bij het bericht";
+    image.loading = "lazy";
+    card.appendChild(image);
+  }
+  if(post.video_url){
+    const video = document.createElement("video");
+    video.className = "post-video";
+    video.src = post.video_url;
+    video.controls = true;
+    video.preload = "metadata";
+    video.setAttribute("aria-label", "Video bij het bericht");
+    card.appendChild(video);
+  }
+  const actions = document.createElement("div");
+  actions.className = "post-actions";
+  const like = document.createElement("button");
+  like.type = "button";
+  like.className = post.liked_by_me ? "liked" : "";
+  like.textContent = `${post.liked_by_me ? "♥ Leuk" : "♡ Vind ik leuk"} · ${post.likes_count}`;
+  like.addEventListener("click", async () => {
+    try{
+      await apiRequest(`/api/community/posts/${post.id}/like`, {});
+      await loadFeed();
+    }catch(error){
+      setStatus($("#feedStatus"), error.message, true);
+    }
+  });
+  actions.appendChild(like);
+  if(post.author.id !== currentUser.id){
+    const follow = document.createElement("button");
+    follow.type = "button";
+    follow.textContent = "Profiel ontdekken";
+    follow.addEventListener("click", () => {
+      $("#discoverPanel").classList.remove("hidden");
+      $("#discoverQuery").value = post.author.name;
+      loadDiscover(post.author.name);
+      $("#discoverPanel").scrollIntoView({behavior: "smooth", block: "center"});
+    });
+    actions.appendChild(follow);
+    const report = document.createElement("button");
+    report.type = "button";
+    report.className = "report-button";
+    report.textContent = "Melden";
+    report.addEventListener("click", () => reportContent("post", post.id));
+    actions.appendChild(report);
+  }
+  if(post.can_delete){
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "delete-button";
+    remove.textContent = "Bericht verwijderen";
+    remove.addEventListener("click", async () => {
+      if(!confirm("Weet je zeker dat je dit bericht wilt verwijderen?")) return;
+      try{
+        await apiRequest(`/api/community/posts/${post.id}`, undefined, "DELETE");
+        await loadFeed();
+      }catch(error){
+        setStatus($("#feedStatus"), error.message, true);
+      }
+    });
+    actions.appendChild(remove);
+  }
+  card.appendChild(actions);
+
+  const comments = document.createElement("div");
+  comments.className = "comment-list";
+  for(const comment of post.comments) comments.appendChild(renderComment(post, comment));
+  card.appendChild(comments);
+  const commentForm = document.createElement("form");
+  commentForm.className = "comment-form";
+  const input = document.createElement("input");
+  input.maxLength = 1000;
+  input.placeholder = "Schrijf een reactie...";
+  input.setAttribute("aria-label", "Schrijf een reactie");
+  input.required = true;
+  const button = document.createElement("button");
+  button.type = "submit";
+  button.textContent = "Reageren";
+  commentForm.append(input, button);
+  commentForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    button.disabled = true;
+    try{
+      await apiRequest(`/api/community/posts/${post.id}/comments`, {body: input.value});
+      await loadFeed();
+    }catch(error){
+      setStatus($("#feedStatus"), error.message, true);
+    }finally{
+      button.disabled = false;
+    }
+  });
+  card.appendChild(commentForm);
+  return card;
+}
+
+async function loadFeed(){
+  const feed = $("#feed");
+  setStatus($("#feedStatus"), "Feed laden…", false);
+  try{
+    const result = await apiRequest("/api/community/feed");
+    feed.replaceChildren();
+    if(!result.posts.length){
+      const empty = document.createElement("p");
+      empty.className = "empty";
+      empty.textContent = "Er zijn nog geen berichten. Deel als eerste een zakelijke update.";
+      feed.appendChild(empty);
+    }else{
+      for(const post of result.posts) feed.appendChild(renderPost(post));
+    }
+    setStatus($("#feedStatus"), "", false);
+  }catch(error){
+    setStatus($("#feedStatus"), error.message || "De feed kon niet worden geladen.", true);
+  }
+}
+
+async function reportContent(targetType, targetId){
+  const reason = window.prompt("Waarom wil je dit onderdeel melden? Geef een korte toelichting.");
+  if(reason === null) return;
+  try{
+    const result = await apiRequest("/api/community/report", {
+      target_type: targetType,
+      target_id: targetId,
+      reason
+    });
+    setStatus($("#feedStatus"), result.message, false);
+  }catch(error){
+    setStatus($("#feedStatus"), error.message || "Melden is niet gelukt.", true);
+  }
+}
+
+async function loadStories(){
+  const strip = $("#storyStrip");
+  try{
+    const result = await apiRequest("/api/community/stories");
+    strip.replaceChildren();
+    if(!result.stories.length){
+      const empty = document.createElement("p");
+      empty.className = "empty";
+      empty.textContent = "Nog geen actieve stories.";
+      strip.appendChild(empty);
+      return;
+    }
+    for(const story of result.stories){
+      const tile = document.createElement("article");
+      tile.className = "story-tile";
+      const title = document.createElement("strong");
+      title.textContent = story.business_name || story.author_name;
+      const media = story.media_kind === "video"
+        ? document.createElement("video")
+        : document.createElement("img");
+      media.className = "story-image";
+      media.src = story.media_url;
+      if(media instanceof HTMLVideoElement){
+        media.controls = true;
+        media.preload = "metadata";
+      }else{
+        media.alt = `Story van ${story.author_name}`;
+        media.loading = "lazy";
+      }
+      tile.append(media, title);
+      if(story.body){
+        const caption = document.createElement("small");
+        caption.textContent = story.body;
+        tile.appendChild(caption);
+      }
+      strip.appendChild(tile);
+    }
+  }catch(error){
+    setStatus($("#storyStatus"), error.message || "Stories laden is niet gelukt.", true);
+  }
+}
+
+async function loadDiscover(query){
+  const results = $("#memberResults");
+  results.replaceChildren();
+  try{
+    const result = await apiRequest(`/api/community/discover?q=${encodeURIComponent(query || "")}`);
+    for(const member of result.members){
+      const card = document.createElement("article");
+      card.className = "member-result";
+      const info = document.createElement("div");
+      const name = document.createElement("strong");
+      name.textContent = member.business_name
+        ? `${member.business_name} · ${member.name}`
+        : member.name;
+      const detail = document.createElement("small");
+      detail.textContent = [
+        [member.role_title, member.employer].filter(Boolean).join(" bij "),
+        member.industry,
+        member.location,
+        `${member.followers_count} volgers`
+      ].filter(Boolean).join(" · ");
+      info.append(name, detail);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "button secondary";
+      button.textContent = member.followed_by_me ? "Volgend" : "Volgen";
+      button.addEventListener("click", async () => {
+        try{
+          const update = await apiRequest(`/api/community/users/${member.id}/follow`, {});
+          member.followed_by_me = update.following;
+          member.followers_count = update.followers_count;
+          await loadDiscover($("#discoverQuery").value);
+        }catch(error){
+          setStatus($("#discoverStatus"), error.message || "Volgen is niet gelukt.", true);
+        }
+      });
+      card.append(info, button);
+      results.appendChild(card);
+    }
+    for(const post of result.posts){
+      const resultCard = document.createElement("article");
+      resultCard.className = "member-result";
+      const info = document.createElement("div");
+      const name = document.createElement("strong");
+      name.textContent = `Bericht van ${post.author_name}`;
+      const detail = document.createElement("small");
+      detail.textContent = post.body;
+      info.append(name, detail);
+      resultCard.appendChild(info);
+      results.appendChild(resultCard);
+    }
+    if(!result.members.length && !result.posts.length){
+      const empty = document.createElement("p");
+      empty.className = "empty";
+      empty.textContent = "Geen overeenkomsten gevonden.";
+      results.appendChild(empty);
+    }
+  }catch(error){
+    const empty = document.createElement("p");
+    empty.className = "status error";
+    empty.textContent = error.message || "Zoeken is niet gelukt.";
+    results.appendChild(empty);
+  }
+}
+
+async function loadNotifications(){
+  const list = $("#notificationList");
+  list.replaceChildren();
+  try{
+    const result = await apiRequest("/api/community/notifications");
+    const unread = result.notifications.filter(item => !item.read_at).length;
+    $("#notificationCount").textContent = unread ? `(${unread})` : "";
+    if(!result.notifications.length){
+      const empty = document.createElement("p");
+      empty.className = "empty";
+      empty.textContent = "Je hebt nog geen meldingen.";
+      list.appendChild(empty);
+      return;
+    }
+    for(const notification of result.notifications){
+      const item = document.createElement("article");
+      item.className = "notification-item";
+      const text = document.createElement("div");
+      const message = document.createElement("strong");
+      const labels = {
+        like: "vond je bericht leuk",
+        comment: "reageerde op je bericht",
+        follow: "volgt je nu"
+      };
+      message.textContent = `${notification.actor_name} ${labels[notification.notification_type] || "heeft een update"}`;
+      const date = document.createElement("small");
+      date.textContent = formatTime(notification.created_at);
+      text.append(message, date);
+      item.appendChild(text);
+      if(!notification.read_at){
+        const mark = document.createElement("button");
+        mark.className = "button secondary";
+        mark.type = "button";
+        mark.textContent = "Gelezen";
+        mark.addEventListener("click", async () => {
+          try{
+            await apiRequest(`/api/community/notifications/${notification.id}/read`, {});
+            await loadNotifications();
+          }catch(error){
+            setStatus($("#feedStatus"), error.message || "Melding bijwerken is niet gelukt.", true);
+          }
+        });
+        item.appendChild(mark);
+      }
+      list.appendChild(item);
+    }
+  }catch(error){
+    const empty = document.createElement("p");
+    empty.className = "status error";
+    empty.textContent = error.message || "Meldingen laden is niet gelukt.";
+    list.appendChild(empty);
+  }
+}
+
+async function loadProfile(){
+  const result = await apiRequest("/api/community/profile");
+  $("#accountName").textContent = result.profile.account_name;
+  showProfileAvatar(result.profile.avatar_url, result.profile.account_name);
+  $("#businessName").value = result.profile.business_name;
+  $("#roleTitle").value = result.profile.role_title;
+  $("#employer").value = result.profile.employer;
+  $("#industry").value = result.profile.industry;
+  $("#location").value = result.profile.location;
+  $("#website").value = result.profile.website;
+  $("#bio").value = result.profile.bio;
+}
+
+async function loadWorkspace(){
+  $("#signedOut").classList.add("hidden");
+  const hasConnectAccess = currentUser.is_admin ||
+    ["pro", "unlimited"].includes(currentUser.plan_id);
+  if(!hasConnectAccess){
+    $("#workspace").classList.add("hidden");
+    $("#subscriptionGate").classList.remove("hidden");
+    return;
+  }
+  $("#subscriptionGate").classList.add("hidden");
+  $("#workspace").classList.remove("hidden");
+  $("#adminLink").hidden = !currentUser.is_owner;
+  const canPost = currentUser.is_admin || ["pro", "unlimited"].includes(currentUser.plan_id);
+  $("#postCard").classList.toggle("hidden", !canPost);
+  $("#upgradeCard").classList.toggle("hidden", canPost);
+  try{
+    await Promise.all([loadProfile(), loadFeed(), loadStories(), loadNotifications()]);
+    await loadDiscover("");
+  }catch(error){
+    setStatus($("#profileStatus"), error.message, true);
+  }
+}
+
+async function restoreSession(){
+  try{
+    const result = await apiRequest("/api/me");
+    currentUser = result.user;
+    await loadWorkspace();
+  }catch(error){
+    $("#workspace").classList.add("hidden");
+    $("#subscriptionGate").classList.add("hidden");
+    $("#signedOut").classList.remove("hidden");
+    if(error.status !== 401) setStatus($("#feedStatus"), error.message, true);
+  }
+}
+
+$("#logoutButton").addEventListener("click", async () => {
+  try{
+    await apiRequest("/api/logout", {});
+    currentUser = null;
+    $("#workspace").classList.add("hidden");
+    $("#subscriptionGate").classList.add("hidden");
+    $("#signedOut").classList.remove("hidden");
+  }catch(error){
+    setStatus($("#feedStatus"), error.message || "Uitloggen is niet gelukt.", true);
+  }
+});
+
+$("#profileForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  setStatus($("#profileStatus"), "Profiel opslaan…", false);
+  const button = $("#profileSaveButton");
+  button.disabled = true;
+  try{
+    const payload = {
+      business_name: $("#businessName").value,
+      role_title: $("#roleTitle").value,
+      employer: $("#employer").value,
+      industry: $("#industry").value,
+      location: $("#location").value,
+      website: $("#website").value,
+      bio: $("#bio").value
+    };
+    if(avatarChanged) payload.avatar_data = avatarData;
+    const result = await apiRequest("/api/community/profile", payload);
+    avatarChanged = false;
+    avatarData = "";
+    showProfileAvatar(result.profile.avatar_url, $("#accountName").textContent);
+    setStatus($("#profileStatus"), "Ondernemersprofiel opgeslagen.", false);
+    await loadFeed();
+  }catch(error){
+    setStatus($("#profileStatus"), error.message || "Opslaan is niet gelukt.", true);
+  }finally{
+    button.disabled = false;
+  }
+});
+
+$("#avatarInput").addEventListener("change", () => {
+  const file = $("#avatarInput").files[0];
+  if(!file) return;
+  if(!["image/jpeg", "image/png", "image/webp"].includes(file.type)){
+    setStatus($("#profileStatus"), "Kies een JPG-, PNG- of WebP-afbeelding.", true);
+    $("#avatarInput").value = "";
+    return;
+  }
+  if(file.size > 5 * 1024 * 1024){
+    setStatus($("#profileStatus"), "Een profielfoto mag maximaal 5 MB zijn.", true);
+    $("#avatarInput").value = "";
+    return;
+  }
+  const reader = new FileReader();
+  $("#profileSaveButton").disabled = true;
+  $("#avatarInput").disabled = true;
+  $("#removeAvatarButton").disabled = true;
+  reader.onload = () => {
+    $("#avatarInput").disabled = false;
+    $("#removeAvatarButton").disabled = false;
+    if(typeof reader.result !== "string"){
+      $("#profileSaveButton").disabled = false;
+      setStatus($("#profileStatus"), "De profielfoto kon niet worden gelezen.", true);
+      return;
+    }
+    avatarData = reader.result;
+    avatarChanged = true;
+    showProfileAvatar(avatarData, $("#accountName").textContent);
+    $("#profileSaveButton").disabled = false;
+    setStatus($("#profileStatus"), "Foto gekozen. Sla je profiel op om de foto te bewaren.", false);
+  };
+  reader.onerror = () => {
+    $("#profileSaveButton").disabled = false;
+    $("#avatarInput").disabled = false;
+    $("#removeAvatarButton").disabled = false;
+    setStatus($("#profileStatus"), "De profielfoto kon niet worden gelezen.", true);
+  };
+  reader.readAsDataURL(file);
+});
+
+$("#removeAvatarButton").addEventListener("click", () => {
+  avatarData = "";
+  avatarChanged = true;
+  $("#avatarInput").value = "";
+  showProfileAvatar("", $("#accountName").textContent);
+  setStatus($("#profileStatus"), "Foto verwijderd. Sla je profiel op om de wijziging te bewaren.", false);
+});
+
+$("#postImage").addEventListener("change", () => {
+  imageData = "";
+  videoData = "";
+  $("#postVideo").value = "";
+  $("#postVideoName").textContent = "Nog geen video gekozen";
+  const file = $("#postImage").files[0];
+  if(!file) return;
+  if(!["image/jpeg", "image/png", "image/webp"].includes(file.type)){
+    setStatus($("#postStatus"), "Kies een JPG-, PNG- of WebP-afbeelding.", true);
+    $("#postImage").value = "";
+    $("#postImageName").textContent = "Nog geen afbeelding gekozen";
+    return;
+  }
+  if(file.size > 5 * 1024 * 1024){
+    setStatus($("#postStatus"), "Een afbeelding mag maximaal 5 MB zijn.", true);
+    $("#postImage").value = "";
+    $("#postImageName").textContent = "Nog geen afbeelding gekozen";
+    return;
+  }
+  $("#postImageName").textContent = file.name;
+  const reader = new FileReader();
+  $("#postButton").disabled = true;
+  $("#postImage").disabled = true;
+  reader.onload = () => {
+    imageData = String(reader.result || "");
+    $("#postButton").disabled = false;
+    $("#postImage").disabled = false;
+    setStatus($("#postStatus"), "Afbeelding klaar om te plaatsen.", false);
+  };
+  reader.onerror = () => {
+    $("#postButton").disabled = false;
+    $("#postImage").disabled = false;
+    setStatus($("#postStatus"), "De afbeelding kon niet worden gelezen.", true);
+  };
+  reader.readAsDataURL(file);
+});
+
+$("#postVideo").addEventListener("change", () => {
+  videoData = "";
+  imageData = "";
+  $("#postImage").value = "";
+  $("#postImageName").textContent = "Nog geen afbeelding gekozen";
+  const file = $("#postVideo").files[0];
+  if(!file) return;
+  if(!["video/mp4", "video/webm"].includes(file.type)){
+    setStatus($("#postStatus"), "Kies een MP4- of WebM-video.", true);
+    $("#postVideo").value = "";
+    $("#postVideoName").textContent = "Nog geen video gekozen";
+    return;
+  }
+  if(file.size > 25 * 1024 * 1024){
+    setStatus($("#postStatus"), "Een video mag maximaal 25 MB zijn.", true);
+    $("#postVideo").value = "";
+    $("#postVideoName").textContent = "Nog geen video gekozen";
+    return;
+  }
+  $("#postVideoName").textContent = file.name;
+  const reader = new FileReader();
+  $("#postButton").disabled = true;
+  $("#postVideo").disabled = true;
+  reader.onload = () => {
+    videoData = String(reader.result || "");
+    $("#postButton").disabled = false;
+    $("#postVideo").disabled = false;
+    setStatus($("#postStatus"), "Video klaar om te plaatsen.", false);
+  };
+  reader.onerror = () => {
+    $("#postButton").disabled = false;
+    $("#postVideo").disabled = false;
+    setStatus($("#postStatus"), "De video kon niet worden gelezen.", true);
+  };
+  reader.readAsDataURL(file);
+});
+
+$("#postForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const button = $("#postButton");
+  button.disabled = true;
+  setStatus($("#postStatus"), "Bericht plaatsen…", false);
+  try{
+    await apiRequest("/api/community/posts", {
+      body: $("#postBody").value,
+      image_data: imageData,
+      video_data: videoData
+    });
+    $("#postBody").value = "";
+    $("#postImage").value = "";
+    $("#postVideo").value = "";
+    $("#postImageName").textContent = "Nog geen afbeelding gekozen";
+    $("#postVideoName").textContent = "Nog geen video gekozen";
+    imageData = "";
+    videoData = "";
+    setStatus($("#postStatus"), "Bericht geplaatst.", false);
+    await loadFeed();
+  }catch(error){
+    setStatus($("#postStatus"), error.message || "Bericht plaatsen is niet gelukt.", true);
+  }finally{
+    button.disabled = false;
+  }
+});
+
+$("#storyMedia").addEventListener("change", () => {
+  storyMediaData = "";
+  const file = $("#storyMedia").files[0];
+  if(!file) return;
+  const imageTypes = ["image/jpeg", "image/png", "image/webp"];
+  const videoTypes = ["video/mp4", "video/webm"];
+  if(!imageTypes.includes(file.type) && !videoTypes.includes(file.type)){
+    setStatus($("#storyStatus"), "Kies een JPG-, PNG-, WebP-, MP4- of WebM-bestand.", true);
+    $("#storyMedia").value = "";
+    $("#storyMediaName").textContent = "Nog geen bestand gekozen";
+    return;
+  }
+  const limit = videoTypes.includes(file.type) ? 25 * 1024 * 1024 : 5 * 1024 * 1024;
+  if(file.size > limit){
+    setStatus(
+      $("#storyStatus"),
+      videoTypes.includes(file.type)
+        ? "Een storyvideo mag maximaal 25 MB zijn."
+        : "Een storyfoto mag maximaal 5 MB zijn.",
+      true
+    );
+    $("#storyMedia").value = "";
+    $("#storyMediaName").textContent = "Nog geen bestand gekozen";
+    return;
+  }
+  $("#storyMediaName").textContent = file.name;
+  const reader = new FileReader();
+  $("#storyButton").disabled = true;
+  $("#storyMedia").disabled = true;
+  reader.onload = () => {
+    storyMediaData = String(reader.result || "");
+    $("#storyButton").disabled = false;
+    $("#storyMedia").disabled = false;
+    setStatus($("#storyStatus"), "Storymedia klaar om te plaatsen.", false);
+  };
+  reader.onerror = () => {
+    $("#storyButton").disabled = false;
+    $("#storyMedia").disabled = false;
+    setStatus($("#storyStatus"), "Het bestand kon niet worden gelezen.", true);
+  };
+  reader.readAsDataURL(file);
+});
+
+$("#storyForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if(!storyMediaData){
+    setStatus($("#storyStatus"), "Kies eerst een foto of video.", true);
+    return;
+  }
+  const button = $("#storyButton");
+  button.disabled = true;
+  setStatus($("#storyStatus"), "Story plaatsen…", false);
+  try{
+    const result = await apiRequest("/api/community/stories", {
+      body: $("#storyBody").value,
+      media_data: storyMediaData
+    });
+    $("#storyBody").value = "";
+    $("#storyMedia").value = "";
+    $("#storyMediaName").textContent = "Nog geen bestand gekozen";
+    storyMediaData = "";
+    setStatus($("#storyStatus"), result.message, false);
+    await loadStories();
+  }catch(error){
+    setStatus($("#storyStatus"), error.message || "Story plaatsen is niet gelukt.", true);
+  }finally{
+    button.disabled = false;
+  }
+});
+
+$("#discoverButton").addEventListener("click", async () => {
+  $("#notificationsPanel").classList.add("hidden");
+  $("#discoverPanel").classList.toggle("hidden");
+  if(!$("#discoverPanel").classList.contains("hidden")){
+    await loadDiscover($("#discoverQuery").value);
+  }
+});
+$("#notificationsButton").addEventListener("click", async () => {
+  $("#discoverPanel").classList.add("hidden");
+  $("#notificationsPanel").classList.toggle("hidden");
+  if(!$("#notificationsPanel").classList.contains("hidden")){
+    await loadNotifications();
+  }
+});
+$("#discoverForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  await loadDiscover($("#discoverQuery").value);
+});
+
+restoreSession();
+</script>
+</body>
+</html>

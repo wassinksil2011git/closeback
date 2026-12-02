@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Facturen | Closeback App</title>
+<meta name="description" content="Maak, bewaar en print klantfacturen met Closeback.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#3478f6;--navy:#071225;--text:#172544;--muted:#66738c;--line:#e1e8f4;--shadow:0 12px 35px rgba(10,45,110,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:#edf3fc;color:var(--text);font-family:Manrope,Inter,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.container{width:min(1200px,calc(100% - 36px));margin:auto}
+header{background:#10233f;color:#fff}
+.header-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:1px}
+.logo img{width:39px;height:39px;object-fit:contain}
+nav,.nav-actions{display:flex;align-items:center;gap:16px}
+nav a{font-size:13px;color:#d5deef}
+.button{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:11px 17px;font-size:13px;font-weight:800}
+.primary{background:var(--blue);color:#fff}
+.secondary{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.danger{background:#fff4f3;color:#a12727;border:1px solid #f0c9c4}
+main{padding:42px 0 60px}
+.page-head{margin-bottom:22px}
+.eyebrow{display:inline-block;border-radius:99px;background:#e8f0ff;color:#215ed2;padding:7px 12px;font-size:12px;font-weight:800}
+h1{margin:13px 0 8px;color:var(--navy);font-size:clamp(30px,4vw,42px);letter-spacing:-1.3px}
+.page-head p,.muted{color:var(--muted);font-size:14px;line-height:1.6}
+.workspace{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px;align-items:start}
+.column{display:grid;gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 8px;color:var(--navy);font-size:19px}
+.card>p{margin:0 0 16px}
+.field{display:grid;gap:7px;margin:12px 0}
+.field label,.field-title{font-size:13px;font-weight:750}
+.field input,.field textarea,.field select{width:100%;border:1px solid #dce4f1;border-radius:10px;padding:10px;background:#fff}
+.field textarea{min-height:80px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid #cfe0ff;border-color:var(--blue)}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.line-row{display:grid;grid-template-columns:2fr .75fr 1fr .75fr auto;gap:8px;align-items:end;padding:12px 0;border-bottom:1px solid var(--line)}
+.line-row .field{margin:0}
+.line-row label{font-size:11px}
+.remove-line{padding:9px 11px;margin-bottom:1px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.status{min-height:20px;margin:12px 0 0;color:var(--muted);font-size:13px;line-height:1.55}
+.status.error{color:#a12727}
+.notice{padding:12px 14px;border-radius:12px;background:#f4f7fc;color:#52617a;font-size:12px;line-height:1.6}
+.invoice-list{display:grid;gap:8px}
+.invoice-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.invoice-row strong{display:block;color:var(--navy);font-size:13px}
+.invoice-row small{color:var(--muted);font-size:11px}
+.badge{display:inline-block;padding:5px 8px;border-radius:99px;background:#eef2f8;color:#52617a;font-size:10px;font-weight:800}
+.badge.paid{background:#e8f5ee;color:#19734e}
+.badge.sent{background:#e8f0ff;color:#215ed2}
+.print-invoice{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:var(--shadow)}
+.print-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:2px solid var(--navy);padding-bottom:20px}
+.invoice-brand{display:flex;align-items:center;gap:16px;min-width:0}
+.invoice-logo{width:128px;height:76px;object-fit:contain;flex:0 0 auto}
+.invoice-identity h2{margin:0 0 7px;color:var(--navy);font-size:20px}
+.invoice-document{text-align:right}
+.invoice-document h1{margin:0 0 7px;color:var(--navy);font-size:32px;letter-spacing:1px}
+.invoice-document .badge{margin-top:8px}
+.invoice-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 24px}
+.invoice-summary-item{padding:11px 13px;border-radius:10px;background:#f4f7fc}
+.invoice-summary-item span{display:block;color:#66738c;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.invoice-summary-item strong{display:block;margin-top:5px;color:#172544;font-size:12px}
+.print-head p,.invoice-party p{margin:4px 0;color:#52617a;font-size:12px;line-height:1.6;white-space:pre-line}
+.invoice-parties{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:22px 0}
+.invoice-party{padding:15px;border:1px solid #e1e8f4;border-radius:12px;background:#fbfcfe}
+.invoice-party h3{margin:0 0 9px;font-size:10px;color:#66738c;text-transform:uppercase;letter-spacing:.08em}
+.invoice-party strong{color:var(--navy);font-size:13px}
+.print-table{width:100%;border-collapse:collapse;margin:18px 0}
+.print-table th,.print-table td{padding:9px 7px;border-bottom:1px solid #e8edf5;text-align:left;font-size:11px}
+.print-table th{background:#edf2f8;color:#34445f;font-size:9px;letter-spacing:.04em;text-transform:uppercase}
+.print-table tbody tr:nth-child(even){background:#fbfcfe}
+.print-table td.numeric,.print-table th.numeric{text-align:right}
+.invoice-bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.72fr);gap:24px;align-items:start;margin-top:16px}
+.vat-summary{width:100%;border-collapse:collapse}
+.vat-summary th,.vat-summary td{padding:6px 5px;border-bottom:1px solid #e8edf5;text-align:right;font-size:10px}
+.vat-summary th:first-child,.vat-summary td:first-child{text-align:left}
+.vat-summary th{color:#66738c;font-weight:700}
+.invoice-totals{width:100%}
+.invoice-total{display:flex;justify-content:space-between;padding:6px 0;font-size:12px}
+.invoice-total.grand{margin-top:5px;padding-top:12px;border-top:2px solid var(--navy);font-size:16px;font-weight:800}
+.invoice-footer{margin-top:26px;padding-top:15px;border-top:1px solid #e1e8f4;color:#52617a;font-size:10px;line-height:1.65}
+.invoice-footer p{margin:3px 0}
+.logo-upload{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.logo-file-control{display:flex;flex:1;align-items:center;gap:12px;min-width:0;padding:10px;border:1px solid #dce4f1;border-radius:12px;background:#fff}
+.logo-file-control span{overflow:hidden;color:var(--muted);font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+.logo-file-input{position:absolute;width:1px;height:1px;padding:0;border:0;clip:rect(0,0,0,0);white-space:nowrap;overflow:hidden}
+.logo-file-input:focus-visible+.button{outline:2px solid #3478f6;outline-offset:3px}
+.logo-preview{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#f8faff}
+.logo-preview img{width:110px;height:64px;object-fit:contain;background:#fff;border-radius:8px}
+.logo-preview p{margin:0;color:var(--muted);font-size:12px}
+.hidden{display:none!important}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.line-row{grid-template-columns:1.5fr .8fr 1fr .8fr auto}}
+@media(max-width:600px){.header-inner{min-height:68px;flex-wrap:wrap;padding:10px 0}.header-inner nav{order:3;width:100%;justify-content:space-between;gap:8px}.nav-actions{gap:7px}.field-grid{grid-template-columns:1fr}.line-row{grid-template-columns:1fr 1fr}.line-row .description-field{grid-column:1/-1}.remove-line{justify-self:start}.invoice-parties,.invoice-bottom{grid-template-columns:1fr}.print-head{display:block}.invoice-document{text-align:left;margin-top:18px}.invoice-summary{grid-template-columns:1fr}.logo-upload{align-items:stretch}.logo-file-control{flex-basis:100%}}
+@media print{
+  @page{size:A4;margin:16mm}
+  body{background:#fff}
+  body *{visibility:hidden!important}
+  #invoiceView,#invoiceView *{visibility:visible!important}
+  #invoiceView{position:absolute;inset:0;width:100%;margin:0;padding:0;border:0;box-shadow:none}
+  .print-invoice{padding:0;border:0;border-radius:0;box-shadow:none}
+  .print-head{gap:12px}
+  .invoice-logo{width:105px;height:66px}
+  .print-table th,.invoice-summary-item{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .no-print{display:none!important}
+}
+</style>
+</head>
+<body>
+<header class="no-print">
+  <div class="container header-inner">
+    <a class="logo" href="/closeback-app" aria-label="Closeback App startpagina"><img src="/assets/closeback-logo-clear.png" alt=""><span>CLOSEBACK APP</span></a>
+    <nav aria-label="Hoofdnavigatie">
+      <a href="/closeback-app">App-overzicht</a>
+      <a href="/berichten">Berichten maken</a>
+      <a href="/closeback-connect">Closeback Connect</a>
+      <a href="/profiel">Profiel</a>
+      <a id="adminLink" href="/admin" hidden>Beheer</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="button secondary" id="logoutButton" type="button">Uitloggen</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="page-head no-print">
+    <span class="eyebrow">Voor je klanten</span>
+    <h1>Facturen maken en bewaren</h1>
+    <p>Laat AI een factuurconcept voorbereiden, controleer de gegevens en sla de factuur veilig op in je eigen account.</p>
+  </section>
+
+  <section class="card hidden" id="signedOut">
+    <h2>Log in om facturen te beheren</h2>
+    <p class="muted">Je facturen zijn alleen beschikbaar in je eigen account.</p>
+    <a class="button primary" href="/?account=login">Inloggen</a>
+  </section>
+
+  <section class="workspace hidden" id="invoiceWorkspace">
+    <div class="column">
+      <section class="card">
+        <h2>Jouw bedrijfsgegevens</h2>
+        <p class="muted">Deze gegevens worden als afzender op nieuwe facturen opgeslagen. Controleer zelf welke gegevens wettelijk voor jouw onderneming verplicht zijn.</p>
+        <form id="sellerForm">
+          <div class="field">
+            <label for="businessName">Bedrijfsnaam</label>
+            <input id="businessName" maxlength="160" required>
+          </div>
+          <div class="field">
+            <label for="businessAddress">Bedrijfsadres</label>
+            <textarea id="businessAddress" maxlength="500" required></textarea>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="businessEmail">Zakelijk e-mailadres</label>
+              <input id="businessEmail" type="email" maxlength="254">
+            </div>
+            <div class="field">
+              <label for="vatNumber">Btw-nummer</label>
+              <input id="vatNumber" maxlength="40">
+            </div>
+            <div class="field">
+              <label for="kvkNumber">KvK-nummer</label>
+              <input id="kvkNumber" maxlength="30">
+            </div>
+            <div class="field">
+              <label for="iban">IBAN</label>
+              <input id="iban" maxlength="34" autocomplete="off">
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-title">Bedrijfslogo op je factuur (optioneel)</span>
+            <div class="logo-upload">
+              <div class="logo-file-control">
+                <input class="logo-file-input" id="businessLogo" type="file" accept="image/png,image/jpeg,image/webp">
+                <label class="button secondary" for="businessLogo">Logo kiezen</label>
+                <span id="businessLogoName">Nog geen logo gekozen</span>
+              </div>
+              <button class="button danger" id="removeLogoButton" type="button">Logo verwijderen</button>
+            </div>
+            <p class="muted">PNG, JPG of WebP, maximaal 5 MB. Je logo wordt op nieuwe facturen afgedrukt.</p>
+            <div class="logo-preview hidden" id="logoPreview">
+              <img id="logoPreviewImage" alt="Voorbeeld van je factuurlogo">
+              <p>Voorbeeld van het logo op je factuur</p>
+            </div>
+          </div>
+          <button class="button secondary" id="saveSellerButton" type="submit">Bedrijfsgegevens opslaan</button>
+        </form>
+        <p class="status" id="sellerStatus" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card">
+        <h2>Nieuwe factuur</h2>
+        <p class="notice">Facturen worden niet automatisch verstuurd. Bedragen zijn exclusief btw; kies per regel 0%, 9% of 21% btw.</p>
+        <div class="field">
+          <label for="aiInvoiceDescription">Beschrijf de opdracht voor AI</label>
+          <textarea id="aiInvoiceDescription" maxlength="2500" placeholder="Bijvoorbeeld: Factuur voor Alex, onderhoud aan een fiets, 2 uur werk à €45 per uur, 21% btw."></textarea>
+          <p class="notice">AI vult alleen een controleerbaar concept in. Ontbrekende bedragen en btw blijven leeg; totalen en btw worden door Closeback berekend. De tekst die je hier invult wordt naar OpenAI gestuurd. Vermeld alleen gegevens die daarvoor nodig zijn.</p>
+          <button class="button secondary" id="prepareInvoiceButton" type="button">Maak factuurconcept met AI</button>
+          <p class="status" id="aiInvoiceStatus" role="status" aria-live="polite"></p>
+        </div>
+        <form id="invoiceForm">
+          <div class="field-grid">
+            <div class="field">
+              <label for="customerName">Naam klant</label>
+              <input id="customerName" maxlength="160" required>
+            </div>
+            <div class="field">
+              <label for="customerEmail">E-mailadres klant (optioneel)</label>
+              <input id="customerEmail" type="email" maxlength="254">
+            </div>
+          </div>
+          <div class="field">
+            <label for="customerAddress">Adres klant (optioneel)</label>
+            <textarea id="customerAddress" maxlength="500"></textarea>
+          </div>
+          <div class="field">
+            <label for="dueDate">Vervaldatum</label>
+            <input id="dueDate" type="date" required>
+          </div>
+          <h3>Factuurregels</h3>
+          <div id="lineItems"></div>
+          <button class="button secondary" id="addLineButton" type="button">Regel toevoegen</button>
+          <div class="actions">
+            <button class="button primary" id="saveInvoiceButton" type="submit">Factuur opslaan</button>
+          </div>
+        </form>
+        <p class="status" id="invoiceStatus" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <div class="column">
+      <section class="card">
+        <h2>Opgeslagen facturen</h2>
+        <div class="invoice-list" id="invoiceList"></div>
+        <p class="status" id="listStatus" role="status" aria-live="polite"></p>
+      </section>
+      <section class="card hidden" id="invoiceView">
+        <div class="print-invoice" id="printInvoice"></div>
+        <div class="actions no-print" id="invoiceActions"></div>
+        <p class="status no-print" id="invoiceViewStatus" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = selector => document.querySelector(selector);
+const statusNames = {draft: "Concept", sent: "Verzonden", paid: "Betaald", canceled: "Geannuleerd"};
+let currentInvoice = null;
+let profileLogoData = "";
+let logoReadPending = false;
+
+async function apiRequest(path, payload){
+  const options = {
+    method: payload === undefined ? "GET" : "POST",
+    credentials: "same-origin",
+    headers: payload === undefined ? {} : {"Content-Type": "application/json"}
+  };
+  if(payload !== undefined) options.body = JSON.stringify(payload);
+  const response = await fetch(path, options);
+  let result;
+  try{
+    result = await response.json();
+  }catch(error){
+    throw new Error("De server gaf een ongeldig antwoord.");
+  }
+  if(!response.ok){
+    const requestError = new Error(result.message || "De aanvraag is mislukt.");
+    requestError.code = result.code;
+    requestError.status = response.status;
+    throw requestError;
+  }
+  return result;
+}
+
+function setStatus(element, message, error){
+  element.textContent = message;
+  element.classList.toggle("error", Boolean(error));
+}
+
+function money(cents){
+  return new Intl.NumberFormat("nl-NL", {style: "currency", currency: "EUR"}).format(cents / 100);
+}
+
+function dateLabel(value){
+  return new Intl.DateTimeFormat("nl-NL", {dateStyle: "long"}).format(new Date(`${value}T00:00:00`));
+}
+
+function showLogoPreview(data){
+  const preview = $("#logoPreview");
+  if(data){
+    $("#logoPreviewImage").src = data;
+    preview.classList.remove("hidden");
+  }else{
+    $("#logoPreviewImage").removeAttribute("src");
+    preview.classList.add("hidden");
+  }
+}
+
+function lineRow(){
+  const row = document.createElement("div");
+  row.className = "line-row";
+  row.innerHTML = `
+    <div class="field description-field"><label>Omschrijving</label><input data-field="description" maxlength="200" required></div>
+    <div class="field"><label>Aantal</label><input data-field="quantity" type="number" min="0.001" step="0.001" value="1" required></div>
+    <div class="field"><label>Prijs excl. btw</label><input data-field="unit_price" type="number" min="0" max="1000000" step="0.01" value="0" required></div>
+    <div class="field"><label>Btw</label><select data-field="vat_rate" required><option value="">Kies tarief</option><option value="0">0%</option><option value="9">9%</option><option value="21" selected>21%</option></select></div>
+    <button class="button danger remove-line" type="button" aria-label="Factuurregel verwijderen">Verwijder</button>
+  `;
+  row.querySelector(".remove-line").addEventListener("click", () => {
+    if($("#lineItems").children.length > 1) row.remove();
+  });
+  return row;
+}
+
+function loadSellerProfile(){
+  return apiRequest("/api/invoice-profile").then(result => {
+    const profile = result.profile;
+    $("#businessName").value = profile.business_name;
+    $("#businessAddress").value = profile.business_address;
+    $("#businessEmail").value = profile.business_email;
+    $("#vatNumber").value = profile.vat_number;
+    $("#kvkNumber").value = profile.kvk_number;
+    $("#iban").value = profile.iban;
+    profileLogoData = profile.logo_data || "";
+    $("#businessLogoName").textContent = profileLogoData ? "Logo opgeslagen" : "Nog geen logo gekozen";
+    showLogoPreview(profileLogoData);
+  });
+}
+
+async function loadInvoices(){
+  const result = await apiRequest("/api/invoices");
+  const list = $("#invoiceList");
+  list.replaceChildren();
+  if(!result.invoices.length){
+    const empty = document.createElement("p");
+    empty.className = "muted";
+    empty.textContent = "Je hebt nog geen facturen opgeslagen.";
+    list.appendChild(empty);
+    return;
+  }
+  for(const invoice of result.invoices){
+    const row = document.createElement("div");
+    row.className = "invoice-row";
+    const detail = document.createElement("div");
+    const number = document.createElement("strong");
+    number.textContent = `${invoice.invoice_number} · ${money(invoice.total_cents)}`;
+    const customer = document.createElement("small");
+    const type = invoice.source_type === "subscription"
+      ? "Closeback-abonnement"
+      : "Klantfactuur";
+    customer.textContent =
+      `${type} · ${invoice.customer_name} · ${invoice.issue_date} · ${statusNames[invoice.status] || invoice.status}`;
+    detail.append(number, customer);
+    const button = document.createElement("button");
+    button.className = "button secondary";
+    button.type = "button";
+    button.textContent = "Openen";
+    button.addEventListener("click", () => openInvoice(invoice.id));
+    row.append(detail, button);
+    list.appendChild(row);
+  }
+}
+
+function addText(parent, tag, text, className){
+  const element = document.createElement(tag);
+  element.textContent = text || "";
+  if(className) element.className = className;
+  parent.appendChild(element);
+  return element;
+}
+
+function renderInvoice(invoice){
+  currentInvoice = invoice;
+  $("#invoiceView").classList.remove("hidden");
+  const root = $("#printInvoice");
+  root.replaceChildren();
+
+  const header = document.createElement("div");
+  header.className = "print-head";
+  const brand = document.createElement("div");
+  brand.className = "invoice-brand";
+  if(invoice.seller.logo_data){
+    const logo = document.createElement("img");
+    logo.className = "invoice-logo";
+    logo.src = invoice.seller.logo_data;
+    logo.alt = `Logo van ${invoice.seller.business_name}`;
+    brand.appendChild(logo);
+  }
+  const seller = document.createElement("div");
+  seller.className = "invoice-identity";
+  addText(seller, "h2", invoice.seller.business_name);
+  addText(seller, "p", invoice.seller.business_address);
+  if(invoice.seller.business_email) addText(seller, "p", invoice.seller.business_email);
+  if(invoice.seller.vat_number) addText(seller, "p", `Btw-nummer: ${invoice.seller.vat_number}`);
+  if(invoice.seller.kvk_number) addText(seller, "p", `KvK-nummer: ${invoice.seller.kvk_number}`);
+  brand.appendChild(seller);
+
+  const documentTitle = document.createElement("div");
+  documentTitle.className = "invoice-document";
+  addText(documentTitle, "h1", "FACTUUR");
+  addText(
+    documentTitle,
+    "span",
+    statusNames[invoice.status] || invoice.status,
+    `badge ${invoice.status}`
+  );
+  header.append(brand, documentTitle);
+  root.appendChild(header);
+
+  const summary = document.createElement("div");
+  summary.className = "invoice-summary";
+  for(const [label, value] of [
+    ["Factuurnummer", invoice.invoice_number],
+    ["Factuurdatum", dateLabel(invoice.issue_date)],
+    ["Vervaldatum", dateLabel(invoice.due_date)]
+  ]){
+    const item = document.createElement("div");
+    item.className = "invoice-summary-item";
+    addText(item, "span", label);
+    addText(item, "strong", value);
+    summary.appendChild(item);
+  }
+  root.appendChild(summary);
+
+  const parties = document.createElement("div");
+  parties.className = "invoice-parties";
+  const customer = document.createElement("section");
+  customer.className = "invoice-party";
+  addText(customer, "h3", "Factuur aan");
+  addText(customer, "strong", invoice.customer.name);
+  addText(customer, "p", invoice.customer.address);
+  if(invoice.customer.email) addText(customer, "p", invoice.customer.email);
+  parties.appendChild(customer);
+
+  const payment = document.createElement("section");
+  payment.className = "invoice-party";
+  addText(payment, "h3", "Betalingsgegevens");
+  if(invoice.seller.iban) addText(payment, "p", `IBAN: ${invoice.seller.iban}`);
+  addText(payment, "p", `Gelieve factuurnummer ${invoice.invoice_number} bij uw betaling te vermelden.`);
+  addText(payment, "p", `Betalingstermijn: uiterlijk ${dateLabel(invoice.due_date)}.`);
+  parties.appendChild(payment);
+  root.appendChild(parties);
+
+  const table = document.createElement("table");
+  table.className = "print-table";
+  const head = document.createElement("thead");
+  const heading = document.createElement("tr");
+  for(const [label, numeric] of [
+    ["Omschrijving", false], ["Aantal", true], ["Prijs excl. btw", true],
+    ["Btw", true], ["Btw-bedrag", true], ["Regeltotaal incl. btw", true]
+  ]){
+    addText(heading, "th", label, numeric ? "numeric" : "");
+  }
+  head.appendChild(heading);
+  table.appendChild(head);
+  const body = document.createElement("tbody");
+  for(const item of invoice.items){
+    const row = document.createElement("tr");
+    addText(row, "td", item.description);
+    addText(row, "td", item.quantity, "numeric");
+    addText(row, "td", money(item.unit_price_cents), "numeric");
+    addText(row, "td", `${item.vat_rate}%`, "numeric");
+    addText(row, "td", money(item.vat_cents), "numeric");
+    addText(row, "td", money(item.total_cents), "numeric");
+    body.appendChild(row);
+  }
+  table.appendChild(body);
+  root.appendChild(table);
+
+  const bottom = document.createElement("div");
+  bottom.className = "invoice-bottom";
+
+  const vatBlock = document.createElement("section");
+  addText(vatBlock, "h3", "Btw-specificatie");
+  const vatTable = document.createElement("table");
+  vatTable.className = "vat-summary";
+  const vatHead = document.createElement("thead");
+  const vatHeading = document.createElement("tr");
+  for(const label of ["Tarief", "Grondslag", "Btw-bedrag"]){
+    addText(vatHeading, "th", label);
+  }
+  vatHead.appendChild(vatHeading);
+  vatTable.appendChild(vatHead);
+  const vatBody = document.createElement("tbody");
+  const vatGroups = new Map();
+  for(const item of invoice.items){
+    const group = vatGroups.get(item.vat_rate) || {base: 0, vat: 0};
+    group.base += item.subtotal_cents;
+    group.vat += item.vat_cents;
+    vatGroups.set(item.vat_rate, group);
+  }
+  for(const [rate, amounts] of [...vatGroups.entries()].sort((a, b) => a[0] - b[0])){
+    const row = document.createElement("tr");
+    addText(row, "td", `${rate}%`);
+    addText(row, "td", money(amounts.base));
+    addText(row, "td", money(amounts.vat));
+    vatBody.appendChild(row);
+  }
+  vatTable.appendChild(vatBody);
+  vatBlock.appendChild(vatTable);
+  bottom.appendChild(vatBlock);
+
+  const totals = document.createElement("div");
+  totals.className = "invoice-totals";
+  for(const [label, amount] of [
+    ["Subtotaal excl. btw", invoice.subtotal_cents],
+    ["Totaal btw", invoice.vat_cents]
+  ]){
+    const line = document.createElement("div");
+    line.className = "invoice-total";
+    addText(line, "span", label);
+    addText(line, "strong", money(amount));
+    totals.appendChild(line);
+  }
+  const total = document.createElement("div");
+  total.className = "invoice-total grand";
+  addText(total, "span", "Totaal");
+  addText(total, "strong", money(invoice.total_cents));
+  totals.appendChild(total);
+  bottom.appendChild(totals);
+  root.appendChild(bottom);
+
+  const footer = document.createElement("footer");
+  footer.className = "invoice-footer";
+  addText(footer, "p", `Gelieve het totaalbedrag uiterlijk ${dateLabel(invoice.due_date)} over te maken naar de vermelde rekening, onder vermelding van factuurnummer ${invoice.invoice_number}.`);
+  addText(footer, "p", "Wij danken u voor uw opdracht.");
+  root.appendChild(footer);
+
+  const actions = $("#invoiceActions");
+  actions.replaceChildren();
+  const printButton = document.createElement("button");
+  printButton.className = "button primary";
+  printButton.type = "button";
+  printButton.textContent = "Afdrukken / opslaan als PDF";
+  printButton.addEventListener("click", () => window.print());
+  actions.appendChild(printButton);
+  if(invoice.status === "draft"){
+    addInvoiceStatusButton(actions, invoice, "sent", "Markeer als verzonden");
+  }
+  if(invoice.status === "draft" || invoice.status === "sent"){
+    addInvoiceStatusButton(actions, invoice, "paid", "Markeer als betaald");
+    addInvoiceStatusButton(actions, invoice, "canceled", "Annuleer factuur", "danger");
+  }
+}
+
+function addInvoiceStatusButton(parent, invoice, status, label, style){
+  const button = document.createElement("button");
+  button.className = `button ${style || "secondary"}`;
+  button.type = "button";
+  button.textContent = label;
+  button.addEventListener("click", async () => {
+    setStatus($("#invoiceViewStatus"), "Factuurstatus bijwerken…", false);
+    try{
+      const result = await apiRequest("/api/invoices/status", {
+        invoice_id: invoice.id,
+        status
+      });
+      renderInvoice(result.invoice);
+      await loadInvoices();
+      setStatus($("#invoiceViewStatus"), "Factuurstatus opgeslagen.", false);
+    }catch(error){
+      setStatus($("#invoiceViewStatus"), error.message || "Status wijzigen is niet gelukt.", true);
+    }
+  });
+  parent.appendChild(button);
+}
+
+async function openInvoice(invoiceId){
+  setStatus($("#listStatus"), "Factuur laden…", false);
+  try{
+    const result = await apiRequest(`/api/invoices/${invoiceId}`);
+    renderInvoice(result.invoice);
+    setStatus($("#listStatus"), "", false);
+    $("#invoiceView").scrollIntoView({behavior: "smooth", block: "start"});
+  }catch(error){
+    setStatus($("#listStatus"), error.message || "Factuur laden is niet gelukt.", true);
+  }
+}
+
+async function loadWorkspace(){
+  try{
+    const result = await apiRequest("/api/me");
+    $("#adminLink").hidden = !result.user.is_owner;
+    $("#signedOut").classList.add("hidden");
+    $("#invoiceWorkspace").classList.remove("hidden");
+    await Promise.all([loadSellerProfile(), loadInvoices()]);
+    $("#lineItems").appendChild(lineRow());
+    const due = new Date();
+    due.setDate(due.getDate() + 14);
+    $("#dueDate").value = due.toISOString().slice(0, 10);
+  }catch(error){
+    if(error.status === 401){
+      $("#signedOut").classList.remove("hidden");
+      $("#invoiceWorkspace").classList.add("hidden");
+    }else{
+      setStatus($("#sellerStatus"), error.message || "Factuurgegevens laden is niet gelukt.", true);
+    }
+  }
+}
+
+$("#sellerForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if(logoReadPending) return;
+  setStatus($("#sellerStatus"), "", false);
+  const button = $("#saveSellerButton");
+  button.disabled = true;
+  try{
+    const result = await apiRequest("/api/invoice-profile", {
+      business_name: $("#businessName").value,
+      business_address: $("#businessAddress").value,
+      business_email: $("#businessEmail").value,
+      vat_number: $("#vatNumber").value,
+      kvk_number: $("#kvkNumber").value,
+      iban: $("#iban").value,
+      logo_data: profileLogoData
+    });
+    profileLogoData = result.profile.logo_data || "";
+    $("#businessLogoName").textContent = profileLogoData ? "Logo opgeslagen" : "Nog geen logo gekozen";
+    showLogoPreview(profileLogoData);
+    setStatus($("#sellerStatus"), result.message, false);
+  }catch(error){
+    setStatus($("#sellerStatus"), error.message || "Bedrijfsgegevens opslaan is niet gelukt.", true);
+  }finally{
+    button.disabled = false;
+  }
+});
+
+$("#businessLogo").addEventListener("change", event => {
+  const file = event.target.files[0];
+  if(!file) return;
+  const allowedTypes = ["image/png", "image/jpeg", "image/webp"];
+  if(!allowedTypes.includes(file.type)){
+    event.target.value = "";
+    $("#businessLogoName").textContent = profileLogoData ? "Logo opgeslagen" : "Nog geen logo gekozen";
+    setStatus($("#sellerStatus"), "Kies een PNG-, JPG- of WebP-afbeelding.", true);
+    return;
+  }
+  if(file.size > 5 * 1024 * 1024){
+    event.target.value = "";
+    $("#businessLogoName").textContent = profileLogoData ? "Logo opgeslagen" : "Nog geen logo gekozen";
+    setStatus($("#sellerStatus"), "Een logo mag maximaal 5 MB zijn.", true);
+    return;
+  }
+  $("#businessLogoName").textContent = file.name;
+  logoReadPending = true;
+  $("#saveSellerButton").disabled = true;
+  $("#businessLogo").disabled = true;
+  $("#removeLogoButton").disabled = true;
+  const reader = new FileReader();
+  reader.addEventListener("load", () => {
+    logoReadPending = false;
+    $("#saveSellerButton").disabled = false;
+    $("#businessLogo").disabled = false;
+    $("#removeLogoButton").disabled = false;
+    if(typeof reader.result !== "string"){
+      $("#businessLogoName").textContent = profileLogoData ? "Logo opgeslagen" : "Nog geen logo gekozen";
+      setStatus($("#sellerStatus"), "Het logo kon niet worden gelezen.", true);
+      return;
+    }
+    profileLogoData = reader.result;
+    showLogoPreview(profileLogoData);
+    setStatus($("#sellerStatus"), "Logo geselecteerd. Sla je bedrijfsgegevens op om het te bewaren.", false);
+  });
+  reader.addEventListener("error", () => {
+    logoReadPending = false;
+    $("#saveSellerButton").disabled = false;
+    $("#businessLogo").disabled = false;
+    $("#removeLogoButton").disabled = false;
+    $("#businessLogoName").textContent = profileLogoData ? "Logo opgeslagen" : "Nog geen logo gekozen";
+    setStatus($("#sellerStatus"), "Het logo kon niet worden gelezen.", true);
+  });
+  reader.readAsDataURL(file);
+});
+
+$("#removeLogoButton").addEventListener("click", () => {
+  profileLogoData = "";
+  $("#businessLogo").value = "";
+  $("#businessLogoName").textContent = "Nog geen logo gekozen";
+  showLogoPreview("");
+  setStatus($("#sellerStatus"), "Logo verwijderd. Sla je bedrijfsgegevens op om de wijziging te bewaren.", false);
+});
+
+$("#addLineButton").addEventListener("click", () => {
+  if($("#lineItems").children.length >= 20){
+    setStatus($("#invoiceStatus"), "Een factuur kan maximaal 20 regels bevatten.", true);
+    return;
+  }
+  $("#lineItems").appendChild(lineRow());
+  setStatus($("#invoiceStatus"), "", false);
+});
+
+$("#prepareInvoiceButton").addEventListener("click", async () => {
+  setStatus($("#aiInvoiceStatus"), "", false);
+  const button = $("#prepareInvoiceButton");
+  button.disabled = true;
+  button.textContent = "Factuurconcept wordt gemaakt…";
+  try{
+    const result = await apiRequest("/api/invoices/assist", {
+      description: $("#aiInvoiceDescription").value.trim()
+    });
+    const draft = result.draft;
+    $("#customerName").value = draft.customer_name;
+    $("#customerEmail").value = draft.customer_email;
+    $("#customerAddress").value = draft.customer_address;
+    $("#dueDate").value = draft.due_date;
+
+    $("#lineItems").replaceChildren();
+    const items = draft.items.length
+      ? draft.items
+      : [{description: "", quantity: "", unit_price: "", vat_rate: ""}];
+    for(const item of items){
+      const row = lineRow();
+      row.querySelector('[data-field="description"]').value = item.description;
+      row.querySelector('[data-field="quantity"]').value = item.quantity;
+      row.querySelector('[data-field="unit_price"]').value = item.unit_price;
+      row.querySelector('[data-field="vat_rate"]').value = item.vat_rate;
+      $("#lineItems").appendChild(row);
+    }
+    setStatus(
+      $("#aiInvoiceStatus"),
+      "AI-concept ingevuld. Controleer alle gegevens en vul ontbrekende velden aan; er is nog niets opgeslagen of verstuurd.",
+      false
+    );
+    $("#invoiceForm").scrollIntoView({behavior: "smooth", block: "start"});
+  }catch(error){
+    setStatus(
+      $("#aiInvoiceStatus"),
+      error.message || "Het factuurconcept kon niet worden gemaakt.",
+      true
+    );
+  }finally{
+    button.disabled = false;
+    button.textContent = "Maak factuurconcept met AI";
+  }
+});
+
+$("#invoiceForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  setStatus($("#invoiceStatus"), "", false);
+  const button = $("#saveInvoiceButton");
+  button.disabled = true;
+  try{
+    const items = [...$("#lineItems").querySelectorAll(".line-row")].map(row => ({
+      description: row.querySelector('[data-field="description"]').value,
+      quantity: row.querySelector('[data-field="quantity"]').value,
+      unit_price: row.querySelector('[data-field="unit_price"]').value,
+      vat_rate: row.querySelector('[data-field="vat_rate"]').value
+    }));
+    const result = await apiRequest("/api/invoices", {
+      customer_name: $("#customerName").value,
+      customer_email: $("#customerEmail").value,
+      customer_address: $("#customerAddress").value,
+      due_date: $("#dueDate").value,
+      items
+    });
+    renderInvoice(result.invoice);
+    await loadInvoices();
+    setStatus($("#invoiceStatus"), `Factuur ${result.invoice.invoice_number} opgeslagen.`, false);
+    $("#invoiceView").scrollIntoView({behavior: "smooth", block: "start"});
+  }catch(error){
+    setStatus($("#invoiceStatus"), error.message || "Factuur opslaan is niet gelukt.", true);
+  }finally{
+    button.disabled = false;
+  }
+});
+
+$("#logoutButton").addEventListener("click", async () => {
+  try{
+    await apiRequest("/api/logout", {});
+    window.location.assign("/");
+  }catch(error){
+    setStatus($("#listStatus"), error.message || "Uitloggen is niet gelukt.", true);
+  }
+});
+
+loadWorkspace();
+</script>
+</body>
+</html>

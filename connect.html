@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Closeback Connect | Ondernemersnetwerk</title>
+<meta name="description" content="Closeback Connect is de aparte netwerkplek voor ondernemers en vastgoedprofessionals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#3478f6;--navy:#071225;--text:#172544;--muted:#66738c;--line:#e1e8f4;--shadow:0 15px 45px rgba(10,45,110,.09)}
+*{box-sizing:border-box}
+body{margin:0;background:#edf3fc;color:var(--text);font-family:Manrope,Inter,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+.container{width:min(1080px,calc(100% - 36px));margin:auto}
+header{background:#10233f;color:#fff}
+.header-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#4c8cff,#28c7b7);font-size:14px;font-weight:900;letter-spacing:-.4px}
+.brand-copy{display:grid;gap:2px}
+.brand-copy strong{font-size:14px;letter-spacing:1.2px}
+.brand-copy small{color:#aebdd2;font-size:10px}
+.switch{display:flex;align-items:center;gap:9px}
+.switch a{padding:10px 13px;border:1px solid rgba(255,255,255,.18);border-radius:999px;color:#dce7f7;font-size:11px;font-weight:750}
+.switch a.active{background:#fff;color:var(--navy)}
+main{padding:48px 0 64px}
+.hero{position:relative;overflow:hidden;padding:clamp(28px,6vw,58px);border:1px solid #dce7f7;border-radius:26px;background:linear-gradient(115deg,#fff 10%,#f2f7ff 72%,#e7f8f6);box-shadow:var(--shadow)}
+.hero:after{position:absolute;right:-80px;top:-130px;width:340px;height:340px;border:1px solid rgba(52,120,246,.13);border-radius:50%;box-shadow:0 0 0 42px rgba(52,120,246,.035),0 0 0 84px rgba(52,120,246,.025);content:""}
+.hero>*{position:relative;z-index:1}
+.eyebrow{display:inline-block;padding:7px 12px;border-radius:99px;background:#e8f0ff;color:#215ed2;font-size:11px;font-weight:800;letter-spacing:.04em}
+h1{max-width:730px;margin:17px 0 12px;color:var(--navy);font-size:clamp(35px,5vw,56px);line-height:1.1;letter-spacing:-1.9px}
+.hero p{max-width:650px;color:var(--muted);font-size:15px;line-height:1.8}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.actions a[hidden]{display:none}
+.button{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border:1px solid transparent;border-radius:999px;background:var(--blue);color:#fff;font-size:12px;font-weight:800}
+.button.secondary{border-color:var(--line);background:#fff;color:var(--navy)}
+.notice{margin-top:16px;color:#536783;font-size:11px;line-height:1.6}
+.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.feature{padding:21px;border:1px solid var(--line);border-radius:17px;background:#fff;box-shadow:var(--shadow)}
+.feature-number{color:#3478f6;font-size:11px;font-weight:900;letter-spacing:.1em}
+.feature h2{margin:11px 0 7px;color:var(--navy);font-size:17px}
+.feature p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+footer{padding:22px 0 34px;text-align:center;color:var(--muted);font-size:11px}
+@media(max-width:760px){.header-inner{min-height:68px;flex-wrap:wrap;padding:10px 0}.switch{width:100%;overflow:auto}.switch a{white-space:nowrap}.features{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="container header-inner">
+    <a class="brand" href="/closeback-connect" aria-label="Closeback Connect startpagina">
+      <span class="mark" aria-hidden="true">CC</span>
+      <span class="brand-copy"><strong>CLOSEBACK CONNECT</strong><small>Netwerk voor ondernemers</small></span>
+    </a>
+    <nav class="switch" aria-label="Wissel tussen apps">
+      <a class="active" href="/closeback-connect" aria-current="page">Closeback Connect</a>
+      <a href="/closeback-connect/feed" id="feedLink">Naar de feed</a>
+      <a href="/closeback-app">Closeback App</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <section class="hero">
+    <span class="eyebrow">EEN EIGEN PLEK VOOR ONDERNEMERS</span>
+    <h1>Deel kennis. Laat zien waar je aan werkt. Kom in contact.</h1>
+    <p>Closeback Connect is het zakelijke netwerk naast de Closeback-app. Ontdek ondernemers, deel updates met foto's of video's, plaats stories en blijf op de hoogte van reacties en volgers.</p>
+    <div class="actions">
+      <a class="button" id="primaryAction" href="/?account=login">Inloggen voor de feed</a>
+      <a class="button secondary" id="registerAction" href="/?account=register">Account maken</a>
+    </div>
+    <p class="notice" id="accountStatus" role="status" aria-live="polite">Closeback Connect is inbegrepen bij Pro en Unlimited. Je profiel, abonnement en gegevens blijven aan je Closeback-account gekoppeld.</p>
+  </section>
+  <section class="features" aria-label="Closeback Connect functies">
+    <article class="feature">
+      <span class="feature-number">01 / PROFIEL</span>
+      <h2>Vertel wie je bent</h2>
+      <p>Toon je functie, organisatie, branche, regio en een korte introductie op je profiel.</p>
+    </article>
+    <article class="feature">
+      <span class="feature-number">02 / STORIES</span>
+      <h2>Deel je werk</h2>
+      <p>Plaats zakelijke updates met foto's en video's, of deel een story die na 24 uur verdwijnt.</p>
+    </article>
+    <article class="feature">
+      <span class="feature-number">03 / ONTDEK</span>
+      <h2>Blijf in contact</h2>
+      <p>Zoek ondernemers, volg interessante profielen en ontvang meldingen over likes en reacties.</p>
+    </article>
+  </section>
+</main>
+<footer class="container">Closeback Connect is een zelfstandige netwerkplek binnen Closeback.</footer>
+<script>
+async function updateEntry(){
+  const status = document.querySelector("#accountStatus");
+  try{
+    const response = await fetch("/api/me", {credentials:"same-origin"});
+    const result = await response.json();
+    if(response.ok){
+      document.querySelector("#registerAction").hidden = true;
+      if(result.user.is_admin || ["pro", "unlimited"].includes(result.user.plan_id)){
+        document.querySelector("#primaryAction").href = "/closeback-connect/feed";
+        document.querySelector("#primaryAction").textContent = "Open Closeback Connect";
+        document.querySelector("#feedLink").textContent = "Open de feed";
+        status.textContent = `Ingelogd als ${result.user.name}. Je Connect-toegang is actief.`;
+      }else{
+        document.querySelector("#primaryAction").href = "/#prijzen";
+        document.querySelector("#primaryAction").textContent = "Bekijk Pro en Unlimited";
+        status.textContent = `Ingelogd als ${result.user.name}. Upgrade naar Pro of Unlimited voor toegang tot Closeback Connect.`;
+      }
+    }else if(response.status !== 401){
+      status.textContent = result.message || "Accountstatus kon niet worden gecontroleerd.";
+    }
+  }catch(error){
+    status.textContent = "Accountstatus kon niet worden gecontroleerd. Je kunt later opnieuw proberen in te loggen.";
+  }
+}
+updateEntry();
+</script>
+</body>
+</html>

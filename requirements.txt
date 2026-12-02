@@ -1,0 +1,2 @@
+# Closeback gebruikt alleen de Python-standaardbibliotheek.
+# Dit bestand blijft staan zodat installatie en Render een vaste stap hebben.

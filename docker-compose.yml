@@ -1,0 +1,17 @@
+services:
+  closeback:
+    build: .
+    image: closeback:latest
+    ports:
+      - "8080:8000"
+    environment:
+      CLOSEBACK_HOST: "0.0.0.0"
+      CLOSEBACK_PORT: "8000"
+      CLOSEBACK_DB_PATH: /data/closeback.sqlite3
+      APP_BASE_URL: ${APP_BASE_URL:-}
+    volumes:
+      - closeback-data:/data
+    restart: unless-stopped
+
+volumes:
+  closeback-data:
